@@ -1,0 +1,1474 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><meta name="theme-color" content="#f3ead8"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>body{margin:0}</style>
+<title>Level Up practice</title>
+<meta name="claude:search" content="A practice site for the MAP test for grades 4 to 8. Take math, reading and language usage sets, drill weak skills with hints, and see a coach summary and progress history.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one calm column; subject tabs, one main action, quiet skill list */
+:root{--bg:#f3ead8;--card:#fbf6ea;--fg:#2e2619;--mute:#6b5d45;--line:#dccfb4;--accent:#7a5c35;--soft:#e8dcc2;--on:#fffaf0;--good:#2f6b3f;--bad:#a3342b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1a13;--card:#2a241b;--fg:#f0e8d6;--mute:#b3a68c;--line:#3d3527;--accent:#d2b27e;--soft:#3a3123;--on:#1f1a13;--good:#8fd19e;--bad:#ff9a8f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1a13;--card:#2a241b;--fg:#f0e8d6;--mute:#b3a68c;--line:#3d3527;--accent:#d2b27e;--soft:#3a3123;--on:#1f1a13;--good:#8fd19e;--bad:#ff9a8f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+#app{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:16px}
+#app:has(.split){max-width:980px}
+h1,h2,h3,.big{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.25;margin:0}h1{font-size:1.7rem}h2{font-size:1.3rem}h3{font-size:1.05rem}p{margin:0}
+header,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar,.fine,.tag,label,small{color:var(--mute)}.fine,.tag,small{font-size:13px}
+button,select,input{font:600 15px Inter,system-ui,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+button{cursor:pointer}button:disabled{cursor:default}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.go{background:var(--accent);border-color:var(--accent);color:var(--on)}.go:disabled{opacity:.4}
+.plain{background:var(--soft);border-color:var(--soft);color:var(--accent)}.link{border:0;background:none;color:var(--accent);padding:4px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+nav button{border:0;background:none;padding:9px 4px;color:var(--mute);min-width:0}nav button[aria-pressed="true"]{background:var(--card);color:var(--fg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.area{display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;background:none;font-weight:400}
+progress{width:100%;height:6px;accent-color:var(--accent)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.passage p{line-height:1.8}
+.opts{display:flex;flex-direction:column;gap:8px}.opt{display:flex;gap:12px;align-items:center;text-align:left;font-weight:400}.opt span{min-width:0}
+.dot,.box{flex:none;width:18px;height:18px;border:2px solid var(--line);border-radius:50%}.box{border-radius:4px}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px}
+.sel{border-color:var(--accent);background:var(--soft)}.sel .dot,.sel .box{background:var(--accent);border-color:var(--accent)}
+.right{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}.right::after{content:"✓";color:var(--good);margin-left:auto}
+.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}.wrong::after{content:"✗";color:var(--bad);margin-left:auto}
+.hot button{display:inline;font-weight:400;text-align:left;border-color:transparent;padding:3px 4px;line-height:1.8;text-decoration:underline dotted var(--mute)}.hot button.sel{border-color:var(--accent)}.hot .right{border-color:var(--good)}.hot .wrong{border-color:var(--bad)}
+.note{border-top:1px solid var(--line);padding-top:12px}.row{display:flex;justify-content:flex-end;gap:8px}
+.big{font-size:3rem}.big small{font-size:1rem;margin-left:8px}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.skill i{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.skill em{display:block;height:100%;background:var(--accent)}
+small{white-space:nowrap}
+details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer}
+header+nav{margin-top:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools button{font-size:13px;padding:7px 10px}.tools [aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+textarea{width:100%;font:15px Inter,system-ui,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:260px}.calc output{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:right;font-size:1.3rem;overflow:hidden}
+.out span,.hot .out{text-decoration:line-through;opacity:.45}
+.hl{background:#ffe27a;color:#17203a}
+.zoom{font-size:1.25em}.zoom h2{font-size:1.6rem}.zoom .opt{font-size:19px}.zoom .hot button{font-size:19px}
+#ruler{position:fixed;left:0;right:0;top:40%;height:56px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);border-block:2px solid var(--accent);pointer-events:none;z-index:5}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--mute)}.badges .on{background:var(--soft);color:var(--fg);border-color:var(--soft)}
+.chart{display:flex;gap:6px;align-items:flex-end;min-height:104px}.chart div{flex:1;max-width:44px;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mute)}.chart i{width:100%;background:var(--accent);border-radius:4px 4px 0 0}
+.left{justify-content:flex-start;flex-wrap:wrap;align-items:center}.rit{width:80px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+svg{width:100%;height:auto}svg polyline{fill:none;stroke:var(--accent);stroke-width:2.5}svg circle{fill:var(--accent)}svg text{fill:var(--mute);font-size:11px}svg .last{fill:var(--fg);font-weight:600}svg .mid{stroke:var(--mute);stroke-dasharray:6 5}svg .real{stroke:var(--good);stroke-width:2;stroke-dasharray:2 4}
+#report{white-space:pre-wrap}.check{display:flex;gap:8px;align-items:flex-start;color:var(--fg)}.check input{padding:0;margin-top:5px}
+nav.pages{grid-template-columns:repeat(5,1fr)}nav.pages button{font-size:13px}
+.grades{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.grades [aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.flash{min-height:180px;font-size:1.3rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+#app.large{font-size:1.2em}#app.large button,#app.large select,#app.large input{font-size:18px}
+details ul{margin:8px 0;padding-left:20px}
+.check .rit{padding:8px 10px;margin:0 0 0 auto}.check:has(.rit){align-items:center}
+.plan{border-top:1px solid var(--line);padding-top:12px}.plan ul{margin:6px 0}.plan .tag{margin-left:6px}
+#app.dys,#app.dys h1,#app.dys h2,#app.dys h3,#app.dys .big,#app.dys button,#app.dys input,#app.dys select,#app.dys textarea{font-family:'Atkinson Hyperlegible',Verdana,sans-serif}
+#app.dys{letter-spacing:.03em;word-spacing:.1em;line-height:1.85}
+@media print{body{background:#fff;color:#000;padding:0}nav,button,select,textarea,input,progress,.noprint{display:none!important}.card{border:1px solid #999;break-inside:avoid;background:#fff;color:#000}:root{--fg:#000;--mute:#333;--card:#fff;--bg:#fff;--line:#999}}
+.say{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head><body><main id="app"></main><script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[R(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(n,d)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?''+n:n+'/'+d};
+const N=x=>''+(Math.round(x*100)/100);
+const Q=(q,a,w,hint,why)=>({q,a:''+a,w:w.map(String),hint,why});
+const STR={num:'Numbers and operations',alg:'Algebra',geo:'Geometry and measurement',dat:'Data and probability'};
+const M={
+4:{
+num:[()=>{const a=R(23,89),b=R(3,9);return Q(`What is ${a} × ${b}?`,a*b,[a*b+b,a*b-10,a+b],'Multiply the tens, then the ones.',`${a-a%10} × ${b} = ${(a-a%10)*b} and ${a%10} × ${b} = ${a%10*b}. Add them to get ${a*b}.`)},
+()=>{const d=R(5,12),x=R(1,d-3),y=R(1,d-x-1);return Q(`What is ${x}/${d} + ${y}/${d}?`,fr(x+y,d),[fr(x+y,2*d),fr(x+y+1,d),fr(x+y-1,d),fr(x+y+2,d)],'The bottom number stays the same.',`Add the tops: ${x} + ${y} = ${x+y}, over ${d}.`)}],
+alg:[()=>{const s=R(3,9),st=R(3,12);return Q(`What comes next? ${st}, ${st+s}, ${st+2*s}, ${st+3*s}, ___`,st+4*s,[st+4*s+1,st+5*s,st+3*s+s-2],'Find what is added each time.',`The pattern adds ${s}.`)},
+()=>{const a=R(4,30),x=R(5,40);return Q(`${a} + □ = ${a+x}. What number goes in the box?`,x,[a+x+a,x+10,x-2],'Use subtraction.',`${a+x} − ${a} = ${x}.`)}],
+geo:[()=>{const l=R(6,15),w=R(2,l-1);return Q(`A rectangle is ${l} cm long and ${w} cm wide. What is its perimeter?`,2*(l+w)+' cm',[l*w+' cm',l+w+' cm',2*l+w+' cm'],'Perimeter is the distance all the way around.',`2 × (${l} + ${w}) = ${2*(l+w)} cm.`)},
+()=>{const f=R(3,9);return Q(`How many inches are in ${f} feet?`,f*12,[f*10,f+12,f*3],'1 foot is 12 inches.',`${f} × 12 = ${f*12}.`)}],
+dat:[()=>{const a=R(8,20),b=R(21,35),c=R(36,50);return Q(`Books read: Room A ${b}, Room B ${c}, Room C ${a}. How many more did Room B read than Room C?`,c-a,[c-b,c+a,b-a],'“How many more” means subtract.',`${c} − ${a} = ${c-a}.`)}]},
+5:{
+num:[()=>{const a=R(12,95)/10,b=R(105,480)/100;return Q(`What is ${N(a)} + ${N(b)}?`,N(a+b),[N(a+b+1),N(a+b-.1),N(a*10+b)],'Line up the decimal points.',`${a.toFixed(2)} + ${b.toFixed(2)} = ${N(a+b)}.`)},
+()=>{const [b,d]=P([[2,3],[3,4],[2,5],[4,5],[3,5]]);return Q(`What is 1/${b} + 1/${d}?`,fr(b+d,b*d),[fr(2,b+d),fr(1,b*d),fr(b+d,b+d+b*d)],'Find a common denominator first.',`1/${b} = ${d}/${b*d} and 1/${d} = ${b}/${b*d}, so the sum is ${fr(b+d,b*d)}.`)}],
+alg:[()=>{const a=R(3,9),b=R(2,9),c=R(2,6);return Q(`What is ${a} + ${b} × ${c}?`,a+b*c,[(a+b)*c,a+b+c,a*b+c],'Multiply before you add.',`${b} × ${c} = ${b*c}, then add ${a}.`)},
+()=>{const a=R(2,8),b=R(3,12),c=R(2,6);return Q(`What is (${a} + ${b}) × ${c}?`,(a+b)*c,[a+b*c,(a+b)+c,a*b*c],'Parentheses go first.',`${a+b} × ${c} = ${(a+b)*c}.`)}],
+geo:[()=>{const l=R(3,9),w=R(2,8),h=R(2,7);return Q(`What is the volume of a box ${l} in. long, ${w} in. wide and ${h} in. tall?`,l*w*h+' cubic in.',[l+w+h+' cubic in.',l*w+h+' cubic in.',2*(l*w+w*h+l*h)+' cubic in.'],'Volume = length × width × height.',`${l} × ${w} × ${h} = ${l*w*h}.`)},
+()=>{const x=R(2,9),y=R(2,9)+9;return Q(`A point is ${x} units right of the origin and ${y} units up. What are its coordinates?`,`(${x}, ${y})`,[`(${y}, ${x})`,`(${x}, 0)`,`(${x+y}, ${y})`],'Across comes first, then up.',`Right gives x = ${x}. Up gives y = ${y}.`)}],
+dat:[()=>{const m=R(6,20),d=R(1,4);const s=[m-d,m,m+d];return Q(`What is the mean of ${s[2]}, ${s[0]} and ${s[1]}?`,m,[m+d,m*3,m-1],'Add them, then divide by how many there are.',`The sum is ${3*m}, and ${3*m} ÷ 3 = ${m}.`)}]},
+6:{
+num:[()=>{const p=P([10,20,25,30,40,75]),n=R(2,12)*20;return Q(`What is ${p}% of ${n}?`,p*n/100,[n-p,p*n/10,n*p/100+10],'Percent means out of 100.',`${p/100} × ${n} = ${p*n/100}.`)},
+()=>{const a=R(3,12),b=R(2,15);return Q(`The temperature is −${a}°F and then rises ${a+b} degrees. What is it now?`,b+'°F',['−'+b+'°F',2*a+b+'°F','−'+(2*a+b)+'°F'],'Picture a number line.',`−${a} + ${a+b} = ${b}.`)}],
+alg:[()=>{const a=R(3,9),x=R(3,12),b=R(2,20);return Q(`Solve: ${a}x + ${b} = ${a*x+b}`,x,[x+1,a*x,x+b],'Undo the adding first, then the multiplying.',`${a}x = ${a*x}, so x = ${x}.`)},
+()=>{const a=R(2,5),b=R(2,7),k=R(3,9);return Q(`The ratio of cats to dogs is ${a}:${b}. There are ${a*k} cats. How many dogs are there?`,b*k,[a*k+b-a,b*k+b,a*b],'Find what the ratio was multiplied by.',`${a} × ${k} = ${a*k}, so dogs are ${b} × ${k} = ${b*k}.`)}],
+geo:[()=>{const b=R(3,10)*2,h=R(3,12);return Q(`A triangle has a base of ${b} m and a height of ${h} m. What is its area?`,b*h/2+' m²',[b*h+' m²',b+h+' m²',b*h/2+h+' m²'],'Area of a triangle is half of base × height.',`½ × ${b} × ${h} = ${b*h/2}.`)}],
+dat:[()=>{const a=R(2,8),s=[a,a+R(1,3)];s.push(s[1]+R(1,3));s.push(s[2]+R(2,4));s.push(s[3]+R(1,5));const m=s[2];return Q(`What is the median of ${[s[3],s[0],s[4],s[2],s[1]].join(', ')}?`,m,[s[4],s[1],s[4]-s[0]],'Put the numbers in order first.',`In order: ${s.join(', ')}. The middle one is ${m}.`)}]},
+7:{
+num:[()=>{const a=R(3,15),b=R(3,12);return Q(`What is (−${a}) × (−${b})?`,a*b,['−'+a*b,a+b,'−'+(a+b)],'Two negatives multiplied make a positive.',`${a} × ${b} = ${a*b}, and the sign is positive.`)},
+()=>{const price=R(2,12)*10,p=P([10,20,30,40]);return Q(`A $${price} jacket is ${p}% off. What is the sale price?`,'$'+price*(100-p)/100,['$'+(price-p),'$'+price*p/100,'$'+price*(100+p)/100],'Find the discount, then subtract it.',`${p}% of ${price} is ${price*p/100}. ${price} − ${price*p/100} = ${price*(100-p)/100}.`)}],
+alg:[()=>{const a=R(2,7),x=R(-6,9),b=R(2,9);return Q(`Solve: ${a}(x + ${b}) = ${a*(x+b)}`,x,[x+b,x+2*b,-x||1],'Divide both sides by the number outside first.',`x + ${b} = ${x+b}, so x = ${x}.`)},
+()=>{const a=R(3,9),b=R(2,8),c=R(2,7);return Q(`Simplify: ${a+c}x + ${b} − ${c}x`,`${a}x + ${b}`,[`${a+2*c}x + ${b}`,`${a+b}x`,`${a}x − ${b}`],'Only combine terms that both have x.',`${a+c}x − ${c}x = ${a}x.`)}],
+geo:[()=>{const r=R(2,12);return Q(`A circle has a radius of ${r} cm. About what is its circumference? Use π ≈ 3.14.`,N(6.28*r)+' cm',[N(3.14*r)+' cm',N(3.14*r*r)+' cm',N(12.56*r)+' cm'],'Circumference = 2 × π × radius.',`2 × 3.14 × ${r} = ${N(6.28*r)}.`)},
+()=>{const a=R(35,80),b=R(30,70);return Q(`Two angles of a triangle are ${a}° and ${b}°. What is the third angle?`,180-a-b+'°',[180-a+'°',360-a-b+'°',a+b+'°'],'The angles in a triangle add to 180°.',`180 − ${a} − ${b} = ${180-a-b}.`)}],
+dat:[()=>{const r=R(2,6),b=R(2,7),g=R(2,6),t=r+b+g;return Q(`A bag has ${r} red, ${b} blue and ${g} green marbles. What is the probability of picking red?`,fr(r,t),[fr(r,b+g),fr(b,t),fr(1,t)],'Probability is the wanted outcomes over all outcomes.',`${r} red out of ${t} total.`)}]},
+8:{
+num:[()=>{const a=R(2,9),m=R(3,6),n=R(2,5);return Q(`Which is equal to ${a}^${m} × ${a}^${n}?`,`${a}^${m+n}`,[`${a}^${m*n}`,`${a*a}^${m+n}`,`${a}^${Math.abs(m-n)}`],'Same base: what happens to the exponents?',`When you multiply, add the exponents: ${m} + ${n} = ${m+n}.`)},
+()=>{const k=R(4,11),n=k*k+R(1,2*k);return Q(`√${n} is between which two whole numbers?`,`${k} and ${k+1}`,[`${k-1} and ${k}`,`${k+1} and ${k+2}`,`${k+2} and ${k+3}`],'Think of the closest perfect squares.',`${k}² = ${k*k} and ${k+1}² = ${(k+1)**2}.`)}],
+alg:[()=>{const m=R(2,7),x=R(1,4),b=R(1,9),y1=m*x+b,y2=m*(x+3)+b;return Q(`What is the slope of the line through (${x}, ${y1}) and (${x+3}, ${y2})?`,m,[3*m,fr(1,m),b+m],'Slope is change in y over change in x.',`(${y2} − ${y1}) ÷ 3 = ${m}.`)},
+()=>{const a=R(5,9),c=R(2,4),x=R(2,10),b=R(1,9),d=(a-c)*x+b;return Q(`Solve: ${a}x + ${b} = ${c}x + ${d}`,x,[x+2,d-b,x-1||12],'Get all the x terms on one side.',`${a-c}x = ${d-b}, so x = ${x}.`)}],
+geo:[()=>{const [a,b,c]=P([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]]);return Q(`A right triangle has legs of ${a} and ${b}. How long is the hypotenuse?`,c,[a+b,c+2,a*a+b*b],'Use a² + b² = c².',`${a*a} + ${b*b} = ${c*c}, and √${c*c} = ${c}.`)}],
+dat:[()=>{const m=R(3,9),b=R(40,60),h=R(2,6);return Q(`A trend line is y = ${m}x + ${b}, where x is hours studied and y is the score. What score does it predict for ${h} hours?`,m*h+b,[m+b+h,b*h+m,m*h],'Put the hours in place of x.',`${m} × ${h} + ${b} = ${m*h+b}.`)}]}
+};
+// Reading: [grade, title, passage, [ [skill, question, right, wrong, wrong, wrong, why] ]]
+const READ=[
+[4,'The Lunch Garden','Priya wanted to grow tomatoes at school, but the only open spot was a strip of hard dirt behind the cafeteria. She did not give up. First she asked the custodian if she could use it. Then she brought a bucket of kitchen scraps to mix into the soil. By May, small green tomatoes hung from every plant.',[
+['Main idea','What is the passage mostly about?','A student turns a poor spot into a garden','How cafeteria food is made','Why tomatoes are green','A custodian who likes to cook','Every sentence follows Priya making the garden work.'],
+['Details','What did Priya do first?','Asked the custodian for permission','Mixed scraps into the soil','Planted the seeds','Picked the tomatoes','The word “First” points to it.'],
+['Inference','Which word best describes Priya?','Determined','Careless','Shy','Bored','She kept going even though the dirt was hard.'],
+['Vocabulary','In the passage, “scraps” means','leftover bits of food','sharp garden tools','fights','new seeds','They are from the kitchen and go into the soil.']]],
+[4,'Night Flyers','Bats are the only mammals that can truly fly. Many kinds hunt insects in the dark. A bat makes high squeaks and listens for the echoes that bounce back. The echoes tell it where a moth is and how fast it is moving. This skill is called echolocation.',[
+['Main idea','What is the best title?','How Bats Find Food in the Dark','Why Moths Like Light','Mammals of the World','Keeping a Pet Bat','Most sentences explain how bats hunt.'],
+['Details','What tells a bat where a moth is?','Echoes','Moonlight','The smell of the moth','Warm air','The passage says the echoes tell it.'],
+['Vocabulary','What is echolocation?','Finding things by using echoes','Flying only at night','Eating insects','Sleeping upside down','It names the skill just described.'],
+['Inference','Why is this skill useful to bats?','They can hunt when it is hard to see','It keeps them warm','It helps them swim','It makes them silent','They hunt in the dark.']]],
+[5,'The Penny Jar','When the library roof began to leak, the town said repairs would have to wait a year. Marcus set a glass jar on the front desk with a sign: “Pennies for the Roof.” At first people laughed. Within a month the jar had been emptied eleven times, and a local builder offered to do the work for the cost of materials.',[
+['Main idea','What is the central message?','Small contributions can add up to big results','Roofs should be replaced yearly','Libraries have too many books','Builders work for free','Pennies led to the roof being fixed.'],
+['Inference','Why did the builder most likely offer help?','He saw how much the community cared','He was ordered to by the town','He wanted the jar','His own roof leaked','The offer came after the town rallied.'],
+['Structure','The passage is organized mainly as','a problem and how it was solved','a list of opinions','a comparison of two libraries','directions for building','A leak comes first, then the fix.'],
+['Details','Who started the jar?','Marcus','The builder','The town','The passage does not say','Marcus set it on the desk.']]],
+[5,'Saguaro','A saguaro cactus grows slowly. After ten years it may be only a few inches tall. Its roots spread wide just below the surface, so they can soak up rain before it evaporates. Inside, the stem swells to store water, and pleats on the outside let it expand like an accordion.',[
+['Details','Why are the roots close to the surface?','To catch rain before it dries up','To hold up birds','To find sunlight','To stay cool at night','The passage says “before it evaporates.”'],
+['Vocabulary','“Evaporates” most nearly means','turns into vapor and disappears','freezes solid','sinks deep','becomes dirty','It is why the roots must be quick.'],
+['Structure','Why does the author mention an accordion?','To help readers picture how the stem expands','To show cacti make music','To explain the age of the cactus','To describe the roots','It is a comparison for the pleats.'],
+['Inference','The saguaro is suited to a place where rain is','rare and quickly lost','constant all year','always frozen','salty','All its features save water.']]],
+[6,'The New Route','Dana had ridden the same bus for three years, so when the route changed, she treated it as a personal insult. The new bus was slower. It smelled of oranges. Worst of all, it passed the river, where the morning fog lifted in slow white sheets. By the second week she was choosing a window seat on the river side and telling herself it was only because of the legroom.',[
+['Inference','What can you infer about Dana?','She has come to enjoy the view but will not admit it','She needs more legroom than before','She hates the river','She plans to walk instead','“Telling herself” shows the excuse is not the real reason.'],
+['Author’s craft','The phrase “Worst of all” is humorous because','what follows is actually something beautiful','the fog is dangerous','Dana cannot see','the bus is empty','The complaint does not sound like a complaint.'],
+['Main idea','Which theme fits best?','We can warm to changes we first resist','Old buses are always better','Honesty is rewarded','Nature is frightening','Her attitude shifts over time.'],
+['Details','How long had Dana ridden the old route?','Three years','Two weeks','One year','Five years','The first sentence says so.']]],
+[6,'Why Leaves Change','Leaves look green because of chlorophyll, the pigment that captures sunlight. Yellow pigments are present all summer, but the green hides them. As days shorten, a tree stops replacing its chlorophyll. The green fades, and the yellow that was there all along appears. Red is different: many trees make it fresh in autumn.',[
+['Main idea','The passage mainly explains','why leaves turn colors in autumn','how to plant a tree','why summer days are long','how sunlight is made','All details are about color change.'],
+['Details','Which color is newly made in autumn by many trees?','Red','Yellow','Green','Brown','The last sentence says red is made fresh.'],
+['Inference','If chlorophyll kept being replaced, leaves would most likely','stay green','turn red sooner','fall at once','lose all pigment','Green hides the other colors.'],
+['Vocabulary','A “pigment” is','a substance that gives color','a type of branch','a season','a root hair','Chlorophyll is called a pigment and makes leaves green.']]],
+[7,'Phones in Class','Some schools lock phones away for the whole day. Supporters say students talk to each other more and finish work faster. Critics answer that students need to learn self-control, which they cannot practice with a locked pouch. Both sides may be measuring the wrong thing. A quiet hallway is easy to count; a student who has learned when to look away from a screen is not.',[
+['Author’s view','What is the author suggesting in the last two sentences?','The most important result is harder to measure','Hallways should be louder','Phones should be banned everywhere','Self-control cannot be learned','The contrast is between easy and hard to count.'],
+['Structure','How is the passage organized?','Two positions, then the author’s own point','Events in time order','Cause followed by three effects','A question and a single answer','Supporters, critics, then “Both sides may…”'],
+['Details','What do critics argue?','Locking phones removes a chance to practice self-control','Students finish work faster','Pouches cost too much','Teachers use phones too','That is the sentence starting “Critics answer.”'],
+['Vocabulary','“Critics” in this passage are people who','object to the policy','review movies','enforce the rule','sell pouches','They answer the supporters.']]],
+[7,'The Glassblower','My grandfather never measured anything. He held the pipe in the furnace until the glass was, in his word, “ready,” and if I asked how he knew, he shrugged. I spent one summer with a thermometer and a notebook, determined to translate him. I filled forty pages. On the last day he glanced at them, said they were very neat, and asked me to open the window.',[
+['Inference','What does the grandfather’s reaction suggest?','He does not think his skill can be captured in notes','He is thrilled and will use the notebook','He cannot read','He is angry about the window','“Very neat” praises the look, not the content.'],
+['Vocabulary','Here, “translate” means','turn his instinct into clear rules','change his language','move him somewhere else','copy his handwriting','The narrator wants to record how he knows.'],
+['Author’s craft','Ending on “open the window” mainly shows','how little the notes matter to him','that the shop is on fire','that summer has ended','that the narrator failed to listen','An ordinary request follows forty pages of work.'],
+['Main idea','The passage is mostly about','the gap between experience and explanation','how glass is manufactured','why thermometers break','a family business closing','He knows without being able to say how.']]],
+[8,'Maps and Choices','Every flat map distorts the round Earth, because a sphere cannot be flattened without stretching or tearing. One familiar projection keeps angles true, which made it valuable to sailors, but it swells the lands near the poles. Greenland appears about as large as Africa, although Africa is roughly fourteen times bigger. No projection is simply correct. Each one is an answer to the question of what its maker most needed to keep.',[
+['Main idea','Which statement best expresses the central idea?','Every map trades some accuracy for a purpose','Sailors drew the first maps','Greenland is larger than Africa','Globes are no longer useful','The last two sentences state it.'],
+['Details','Why did sailors value the projection?','It keeps angles true','It shows true sizes','It is round','It leaves out the poles','Angles matter for steering.'],
+['Author’s craft','The Greenland example is used to','show how large the distortion can be','prove sailors were careless','describe Africa’s climate','argue for colder maps','It makes the stretching concrete.'],
+['Inference','A maker who wants to compare country sizes should','choose a projection that keeps area true','use the sailors’ projection','enlarge the poles','avoid all maps','Pick the projection by what you need to keep.']]],
+[8,'The Archive','The town archive is two rooms above a hardware store, and its keeper, Mrs. Oduya, will not throw out a grocery list. Visitors sometimes smile at this. But the historian who came last spring was not looking for speeches or deeds. She wanted to know what families ate during the flood year, and the only people who had written that down were people who did not imagine anyone would care.',[
+['Inference','What did the historian most likely use?','Old grocery lists','A mayor’s speech','Property deeds','A new survey','They record what families bought to eat.'],
+['Main idea','The passage suggests that','ordinary records can become valuable evidence','archives should be larger','speeches are never useful','floods destroy history','The grocery lists answered her question.'],
+['Author’s view','The author’s attitude toward Mrs. Oduya is','quietly approving','mocking','fearful','indifferent','“But” pushes back on the visitors who smile.'],
+['Structure','The sentence beginning “But the historian” serves to','counter the visitors’ amusement','introduce a new town','list archive rules','summarize the flood','It shows why saving lists matters.']]],
+[6,'The Science Fair','Theo’s volcano had won nothing, and he said so all the way home. His sister asked what he would change. “Nothing,” he said. Then, a block later, “Maybe the question.” He had shown that vinegar and baking soda fizz, which everyone already knew. What he wondered now was whether warm vinegar would fizz faster. He asked if they had a thermometer.',[
+['Inference','How do Theo’s feelings change?','From disappointment to curiosity','From joy to anger','From curiosity to boredom','They do not change','By the end he is planning a new test.'],
+['Details','What does Theo decide he might change?','The question he tested','The color of the volcano','His school','The fair’s rules','He says “Maybe the question.”'],
+['Main idea','What lesson fits the story?','A loss can lead to a better question','Volcanoes never win','Sisters know more science','Winning matters most','The loss pushes him to dig deeper.'],
+['Author’s craft','Why does the story end with a thermometer?','It shows he is ready to try again','It shows he feels sick','It shows the house is cold','It shows the volcano broke','He needs it to test warm vinegar.']]],
+[8,'Night Lights','A city that lights its streets brightly may feel safer, but brightness and safety are not the same measure. Glare from a harsh lamp can leave the shadows beside it harder to see into. It can also confuse migrating birds and wash out the stars. Engineers who favor shielded lamps, which aim light downward, do not ask cities to go dark. They ask them to put light where people actually walk.',[
+['Main idea','What is the author’s central claim?','Well-aimed light matters more than sheer brightness','Cities should turn off all lamps','Birds cause street accidents','Stars make streets safer','The passage favors aiming light where it is needed.'],
+['Details','Which problem with harsh lamps is mentioned?','Glare can make nearby shadows harder to see into','They use too much water','They break in the cold','They attract thieves','The second sentence says this.'],
+['Vocabulary','“Shielded” lamps are ones that','are covered so light goes where intended','are made of armor','never turn on','change color','They aim light downward.'],
+['Structure','The sentence “They ask them to put light where people actually walk” mainly','clarifies what the engineers do want','introduces a new problem','gives an opposing view','lists a statistic','It follows what they do not ask for.']]]
+];
+// Language: [grade, skill, question, right, wrong, wrong, wrong, why]
+const G='Grammar',PU='Punctuation',CA='Capitals and spelling',WR='Writing and revising';
+const LANG=[
+[4,G,'Which word completes the sentence? “The dogs ___ in the yard.”','are','is','was','am','“Dogs” is plural.'],
+[4,G,'Which word is an adverb? “The turtle moved slowly across the road.”','slowly','turtle','road','across','It tells how the turtle moved.'],
+[4,CA,'Which sentence is capitalized correctly?','We visit Texas in July.','we visit Texas in July.','We visit texas in July.','We visit Texas in july.','Capitalize the first word, places and months.'],
+[4,PU,'Which sentence uses commas correctly?','I packed socks, shoes, and a hat.','I packed, socks shoes and a hat.','I packed socks shoes, and, a hat.','I, packed socks shoes and a hat.','Commas separate items in a list.'],
+[4,CA,'Which word is spelled correctly?','because','becuase','becase','beacause','B-E-C-A-U-S-E.'],
+[4,WR,'Which is a complete sentence?','The bell rang.','When the bell rang.','The loud bell.','Ringing all day.','It has a subject and a verb and can stand alone.'],
+[4,G,'Choose the correct word: “___ going to the park.”','They’re','Their','There','Theirs','“They’re” means “they are.”'],
+[4,PU,'Which shows that one girl owns a bike?','the girl’s bike','the girls bike','the girls’ bike','the girls’s bike','Add ’s for one owner.'],
+[4,WR,'Which topic sentence best fits a paragraph about caring for a fish?','A pet fish needs a few kinds of care.','My fish is orange.','Some people like dogs.','Water is wet.','A topic sentence covers the whole paragraph.'],
+[5,G,'Which sentence uses the correct verb tense? “Yesterday, we ___ the museum.”','visited','visit','will visit','visiting','“Yesterday” means past tense.'],
+[5,PU,'Where does the comma go?','After the game, we ate pizza.','After, the game we ate pizza.','After the game we, ate pizza.','After the game we ate, pizza.','A comma follows an opening phrase.'],
+[5,CA,'Which title is capitalized correctly?','The Lion in the Library','The lion in the library','the Lion In The Library','The Lion In the library','Capitalize the main words.'],
+[5,G,'Which word is a conjunction? “I wanted to swim, but the pool was closed.”','but','swim','pool','closed','It joins two clauses.'],
+[5,CA,'Which word is spelled correctly?','separate','seperate','separete','seperete','There is “a rat” in separate.'],
+[5,WR,'Which transition best fills the blank? “It rained all morning. ___, the game was canceled.”','As a result','For example','On the other hand','Similarly','The cancellation is an effect.'],
+[5,G,'Which pronoun completes the sentence? “Maya and ___ built the model.”','I','me','us','them','Try it alone: “I built the model.”'],
+[5,PU,'Which sentence punctuates dialogue correctly?','“Wait for me,” said Leo.','“Wait for me”, said Leo.','Wait for me, “said Leo.”','“Wait for me” said, Leo.','The comma goes inside the closing quotation mark.'],
+[5,WR,'Which sentence does not belong in a paragraph about how bees make honey?','My uncle drives a truck.','Bees collect nectar from flowers.','Worker bees fan the nectar to dry it.','The honey is stored in wax cells.','It is off topic.'],
+[6,G,'Which sentence has correct subject-verb agreement?','The box of crayons is on the desk.','The box of crayons are on the desk.','The boxes of crayons is on the desk.','The box of crayons were on the desk.','The subject is “box,” which is singular.'],
+[6,G,'Which pronoun is correct? “The coach gave the ball to Sam and ___.”','me','I','myself','mine','It is the object of “to.”'],
+[6,PU,'Which sentence is punctuated correctly?','I wanted to go, but I was sick.','I wanted to go but, I was sick.','I wanted to go; but I was sick.','I wanted, to go but I was sick.','Use a comma before “but” joining two sentences.'],
+[6,WR,'Which is a run-on sentence?','The test was long I finished it.','The test was long, but I finished it.','Although the test was long, I finished it.','The test was long. I finished it.','Two sentences are joined with nothing between them.'],
+[6,CA,'Which word is spelled correctly?','definitely','definately','definitly','defanitely','It contains “finite.”'],
+[6,WR,'Which sentence is most precise?','The puppy bolted across the kitchen.','The puppy went across the room.','The dog moved a lot.','It did a thing over there.','Specific words create a clear picture.'],
+[6,G,'Choose the correct word: “The weather will ___ our plans.”','affect','effect','affects','effected','“Affect” is usually the verb.'],
+[6,PU,'Which uses an apostrophe correctly?','The dog wagged its tail.','The dog wagged it’s tail.','The dog wagged its’ tail.','The dog’s wagged its tail.','“It’s” only means “it is” or “it has.”'],
+[6,WR,'Which detail best supports the claim that walking to school is healthy?','It adds physical activity to each day.','Sidewalks are gray.','Some schools are far away.','Buses are yellow.','It connects directly to health.'],
+[7,G,'Which sentence has a misplaced modifier?','Running down the street, the backpack bounced on Ana.','Running down the street, Ana felt her backpack bounce.','Ana’s backpack bounced as she ran down the street.','As Ana ran, her backpack bounced.','The backpack is not the one running.'],
+[7,PU,'Which sentence uses a semicolon correctly?','The lights went out; we lit candles.','The lights went out; and we lit candles.','When the lights went out; we lit candles.','The lights; went out we lit candles.','A semicolon joins two complete sentences.'],
+[7,WR,'Which revision is most concise? “Due to the fact that it was raining, we stayed in.”','Because it was raining, we stayed in.','Due to the fact of rain, we stayed in.','We stayed in on account of the fact of rain.','It being the case that it rained, we stayed in.','“Because” replaces five words.'],
+[7,G,'Which sentence is in the active voice?','The chef burned the toast.','The toast was burned by the chef.','The toast was burned.','The toast had been burned.','The subject does the action.'],
+[7,G,'Which is a dependent clause?','although the path was steep','the path was steep','we climbed the path','she rested','It cannot stand alone.'],
+[7,PU,'Which sentence uses commas correctly?','My brother, who loves chess, joined the club.','My brother who loves chess, joined the club.','My brother, who loves chess joined the club.','My brother who, loves chess, joined the club.','Extra information gets a comma on both sides.'],
+[7,WR,'Which sentence is parallel?','She likes hiking, swimming, and reading.','She likes hiking, to swim, and reading.','She likes to hike, swimming, and books to read.','She likes hiking, swimming, and to read.','All three items share the same form.'],
+[7,CA,'Which word is spelled correctly?','occurrence','occurence','occurrance','ocurrence','Double c and double r.'],
+[7,WR,'Which sentence is most formal?','The results suggest that the plan was effective.','The plan totally worked.','So yeah, the plan was pretty good.','You can tell the plan was awesome.','It avoids slang and addressing the reader.'],
+[8,G,'Which sentence uses the subjunctive mood correctly?','If I were taller, I could reach it.','If I was taller, I can reach it.','If I am taller, I could reach it.','If I be taller, I could reach it.','Use “were” for a situation that is not true.'],
+[8,G,'In “Swimming is my favorite exercise,” the word “swimming” is a','gerund','participle','infinitive','helping verb','An -ing verb used as a noun is a gerund.'],
+[8,PU,'Which sentence uses a colon correctly?','Bring three things: a pencil, paper, and water.','Bring: a pencil, paper, and water.','The things are: a pencil and paper.','Bring three things such as: a pencil.','A complete sentence comes before the colon.'],
+[8,G,'Which sentence has a clear pronoun reference?','When Jo met Kim, Jo was holding a map.','When Jo met Kim, she was holding a map.','Jo told Kim that she was late.','Kim saw Jo after she left.','Naming Jo removes the confusion.'],
+[8,WR,'Which best combines these? “The museum was closed. We walked in the park instead.”','Since the museum was closed, we walked in the park instead.','The museum was closed, we walked in the park instead.','The museum was closed we walked in the park.','Closed was the museum, and also walking.','It shows cause without a comma splice.'],
+[8,WR,'Which is the strongest thesis statement?','Schools should start later because rested students focus better.','This essay is about school start times.','School starts in the morning.','Do you like sleeping?','It takes a position and gives a reason.'],
+[8,CA,'Which word is spelled correctly?','conscientious','consciencious','conscientous','concientious','It comes from “conscience.”'],
+[8,G,'Which verbs keep a consistent tense?','She opened the door and stepped outside.','She opened the door and steps outside.','She opens the door and stepped outside.','She will open the door and stepped outside.','Both verbs are past tense.'],
+[8,PU,'Which sentence uses a dash correctly?','Only one thing was missing—the key.','Only one—thing was missing the key.','Only one thing—was missing the key.','Only one thing was—missing the key.','The dash sets up what follows.']
+];
+READ.push(
+[4,'The Spare Key','Jonah was sure he had lost the spare key for good. He checked under the mat, in the mailbox and inside both of his shoes. His grandmother watched from the porch. “Where were you standing when you last felt it?” she asked. He closed his eyes and remembered kneeling to tie his lace by the garden gate. The key was there, shining in the dirt.',[
+['Main idea','What is this story mostly about?','A boy finds a lost key by thinking back','A grandmother plants a garden','How to tie shoelaces','A broken mailbox','The search and how it ends make up the story.'],
+['Details','Where was the key?','By the garden gate','Under the mat','In the mailbox','Inside a shoe','He remembered kneeling there.'],
+['Inference','Why was the grandmother’s question helpful?','It made Jonah remember what he had done','It told him where the key was','It made him stop looking','It gave him a new key','After it, he closed his eyes and remembered.'],
+['Vocabulary','“For good” in the first sentence means','forever','happily','for a good reason','for a while','He thought he would never find it.']]],
+[5,'Sleeping Through Winter','Some animals survive winter by hibernating. A ground squirrel’s heart, which may beat more than two hundred times a minute in summer, can slow to just a few beats. Its body cools to near freezing. Before winter it eats heavily and stores fat, which becomes its fuel. Hibernation is not ordinary sleep. It is a way of spending as little energy as possible when food is hard to find.',[
+['Main idea','The passage mainly explains','how hibernation helps animals save energy','what squirrels eat in summer','why winter is cold','how to care for a pet squirrel','Each detail shows the body using less energy.'],
+['Details','What does the squirrel use for fuel?','Stored fat','Snow','Fresh seeds','Warm air','The passage says fat becomes its fuel.'],
+['Inference','An animal that did not store enough fat would most likely','struggle to last the winter','grow faster','sleep better','need no food','Fat is what powers it.'],
+['Structure','The sentence “Hibernation is not ordinary sleep” is there to','correct a likely mistaken idea','end the passage','give a number','tell a story','It separates two things readers may mix up.']]],
+[6,'Second Chair','For two years I played second violin and watched Ines play first. I practiced to beat her. In March she broke her wrist, and the chair was mine for the spring concert. I had imagined that night a hundred times. What I had not imagined was how often I would glance to my left, waiting to hear the line I was used to answering.',[
+['Inference','How does the narrator feel at the concert?','The win feels incomplete without Ines','Angry at the audience','Too nervous to play','Bored with music','The narrator keeps listening for her.'],
+['Main idea','Which theme fits best?','A rival can also be a partner','Practice never pays off','Injuries are lucky','Concerts are frightening','The narrator misses what Ines added.'],
+['Details','Why did the narrator get first chair?','Ines broke her wrist','The narrator won a contest','Ines moved away','The teacher changed the music','The third sentence says so.'],
+['Author’s craft','“What I had not imagined” signals','a turn from expectation to reality','a list of instruments','the end of the school year','a flashback to childhood','It contrasts the dream with the night itself.']]],
+[7,'Cool Roofs','On a summer afternoon a dark roof can grow far hotter than the air around it. Painting roofs a pale color reflects more sunlight and keeps top floors cooler, which can reduce the need for air conditioning. The idea is not free of tradeoffs. In a cold climate, a pale roof also gives up some welcome winter warmth. Whether it helps depends on where the building stands.',[
+['Main idea','What is the central idea?','Pale roofs can help, depending on climate','All roofs should be white','Air conditioning is harmful','Dark paint is cheaper','The last sentence sums up the view.'],
+['Details','What is one drawback named?','Less warmth in winter','Glare for drivers','Peeling paint','Higher cost of paint','That is the tradeoff in cold places.'],
+['Author’s view','The author’s tone is best described as','balanced','angry','joking','fearful','Both benefits and tradeoffs are given.'],
+['Vocabulary','“Tradeoffs” are','losses that come along with gains','business deals','roof tiles','weather reports','The winter warmth is given up to gain summer cooling.']]],
+[8,'The Night Shift','Nobody thanks the night baker, which is how she likes it. By the time the shop opens she is walking home against the tide of people in pressed shirts, flour still in the creases of her knuckles. Once a customer asked the owner who made the rye. He said, “We do.” She heard about it later and discovered, to her own surprise, that she minded.',[
+['Inference','What changes for the baker at the end?','She realizes she does want some credit','She decides to quit','She learns to bake rye','She becomes the owner','“To her own surprise” shows the discovery.'],
+['Author’s craft','The phrase “against the tide” suggests she','moves opposite to everyone else’s day','walks by the ocean','is late for work','is being chased','Others head to work as she heads home.'],
+['Details','What did the owner say?','“We do.”','“She does.”','“I do.”','Nothing','His answer left her out.'],
+['Main idea','The passage explores','the wish to be recognized','how bread rises','rules for night work','a customer complaint','The ending turns on credit.']]]
+);
+// Math areas as named on MAP Growth, plus other question types
+const NUM45='Number and operations',OA='Operations and algebraic thinking',MD='Measurement and data',GEO='Geometry',RC='Real and complex numbers',SP='Statistics and probability';
+const AREAS={math:g=>g<6?[OA,NUM45,MD,GEO]:[OA,RC,GEO,SP],read:()=>['Literary text','Informational text','Vocabulary'],lang:()=>['Writing','Grammar and usage','Mechanics']};
+const T=(type,q,a,w,hint,why)=>({type,q,a,w,hint,why});
+const pickN=(n,f)=>{const s=new Set();while(s.size<n)s.add(f());return [...s]};
+const ordering=(f,val,label,why)=>()=>{const v=pickN(4,f).sort((a,b)=>val(a)-val(b));return T('order',label,v.map(String),[],'Find the smallest first.',why+v.join(', ')+'.')};
+const two=(q,a,w,hint,why)=>T('multi',q,a,w,hint,why);
+const EXTRA={
+4:[ordering(()=>R(1000,9999),x=>x,'Put these numbers in order from least to greatest.','Compare thousands, then hundreds: '),
+()=>{const a=R(3,9),b=R(3,9),p=a*b*2;return two(`Which TWO are equal to ${p}?`,[`${a*2} × ${b}`,`${a} × ${b*2}`],[`${a} × ${b}`,`${a*2} × ${b*2}`,`${a+b} × 2`],'Work out each one.',`Both equal ${p}.`)}],
+5:[ordering(()=>R(1,99)/100,x=>x,'Put these decimals in order from least to greatest.','Compare tenths, then hundredths: '),
+()=>{const k=R(2,9);return two('Which TWO fractions are equal to 1/2?',[`${k}/${2*k}`,`${k+10}/${2*k+20}`],[`${k}/${2*k+1}`,`${k+1}/${2*k}`,`2/${k+4+k}`],'The top should be half the bottom.','In both, the bottom is twice the top.')}],
+6:[ordering(()=>R(-20,20),x=>x,'Put these numbers in order from least to greatest.','Further left on the number line is smaller: '),
+()=>{const x=R(3,9);return two(`Which TWO expressions equal ${6*x} + 12?`,[`6(${x} + 2)`,`3(${2*x} + 4)`],[`6(${x} + 12)`,`${6*x+12}x`,`2(${3*x} + 12)`],'Multiply out the parentheses.',`Both multiply out to ${6*x} + 12.`)}],
+7:[ordering(()=>R(-30,30)/4,x=>x,'Put these numbers in order from least to greatest.','Think of a number line: '),
+()=>{const a=R(2,9)*5;return two(`Which TWO are equal to −${a}?`,[`${a} − ${2*a}`,`(−${a/5}) × 5`],[`(−${a}) × (−1)`,`${2*a} − ${a}`,`−${a} − (−${a})`],'Watch the signs.',`Both work out to −${a}.`)}],
+8:[ordering(()=>P(['√2','1.5','√5','2.1','π','√10','3.5','√17','4.5','√26']),x=>x==='π'?Math.PI:x[0]==='√'?Math.sqrt(+x.slice(1)):+x,'Put these values in order from least to greatest.','Estimate each square root: '),
+()=>two('Which TWO numbers are irrational?',[P(['√2','√3','√5','√7']),P(['π','√11','√13'])],['√16','0.75','2/3','−8','√49'],'Irrational numbers cannot be written as a fraction.','Their decimals never end or repeat.')]
+};
+const G4GEO=[()=>{const a=P([R(20,80),90,R(100,160)]),n=a<90?'Acute':a>90?'Obtuse':'Right';return T('mc',`An angle measures ${a}°. What kind of angle is it?`,n,['Acute','Right','Obtuse','Straight'],'Compare it with 90°.',`${a}° is ${n==='Right'?'exactly':n==='Acute'?'less than':'more than'} 90°.`)},
+()=>{const [n,s]=P([['triangle',3],['pentagon',5],['hexagon',6],['octagon',8]]);return T('mc',`How many sides does a ${n} have?`,''+s,['3','4','5','6','8'],'Think about the start of the word.',`A ${n} has ${s} sides.`)}];
+function mathGens(g,area){
+  const m=M[g],by={[OA]:m.alg,[GEO]:m.geo,[SP]:m.dat,[RC]:m.num};
+  if(g===4)Object.assign(by,{[NUM45]:[...m.num,EXTRA[4][0]],[OA]:[...m.alg,EXTRA[4][1]],[MD]:[...m.geo,...m.dat],[GEO]:G4GEO});
+  else if(g===5)Object.assign(by,{[NUM45]:[...m.num,...EXTRA[5]],[MD]:[m.geo[0],...m.dat],[GEO]:[m.geo[1]]});
+  else by[RC]=[...m.num,...EXTRA[g]];
+  return [...by[area],...(MORE[g]?.[area]||[])];
+}
+// Reading: [grade, area, passage title, type, question, answer, wrong choices, why]
+const RX=[
+[4,'Literary text','The Lunch Garden','hot','Tap the sentence that shows Priya kept trying.','She did not give up.'],
+[4,'Informational text','Night Flyers','hot','Tap the sentence that explains what echoes tell a bat.','The echoes tell it where a moth is and how fast it is moving.'],
+[5,'Literary text','The Penny Jar','hot','Tap the sentence that states the problem.','When the library roof began to leak, the town said repairs would have to wait a year.'],
+[5,'Informational text','Saguaro','multi','Choose TWO ways a saguaro deals with little water.',['Roots that catch rain near the surface','A stem that swells to store water'],['Leaves that fall in winter','Growing very quickly','Roots that reach a river']],
+[6,'Literary text','The New Route','hot','Tap the sentence that hints Dana is making an excuse.','By the second week she was choosing a window seat on the river side and telling herself it was only because of the legroom.'],
+[6,'Informational text','Why Leaves Change','multi','Choose TWO statements the passage supports.',['Yellow pigments are in leaves during summer','Chlorophyll captures sunlight'],['Red pigment hides the green','Days get longer in autumn','All trees turn red']],
+[6,'Literary text','The Science Fair','hot','Tap the sentence that states Theo’s new idea to test.','What he wondered now was whether warm vinegar would fizz faster.'],
+[7,'Informational text','Phones in Class','multi','Choose TWO claims that supporters make.',['Students talk to each other more','Students finish work faster'],['Students learn self-control','Hallways get louder','Teachers save money']],
+[7,'Literary text','The Glassblower','hot','Tap the sentence that shows the narrator’s goal.','I spent one summer with a thermometer and a notebook, determined to translate him.'],
+[8,'Informational text','Maps and Choices','hot','Tap the sentence that gives the reason all flat maps distort.','Every flat map distorts the round Earth, because a sphere cannot be flattened without stretching or tearing.'],
+[8,'Informational text','The Archive','hot','Tap the sentence that tells what the historian wanted to learn.','She wanted to know what families ate during the flood year, and the only people who had written that down were people who did not imagine anyone would care.'],
+[8,'Informational text','Night Lights','multi','Choose TWO problems with harsh lamps.',['Shadows nearby get harder to see into','Migrating birds can get confused'],['Streets become too warm','Stars look brighter','Lamps use no power']]
+];
+// Vocabulary: [grade, sentence, word, meaning, wrong...]
+const VOC=[
+[4,'The puppy was so timid that it hid behind the couch.','timid','shy','loud','hungry','playful'],
+[4,'We had ample food, so everyone got seconds.','ample','plenty of','cold','spicy','too little'],
+[4,'Please be cautious on the icy steps.','cautious','careful','quick','noisy','cheerful'],
+[5,'The hikers were weary after twelve miles.','weary','very tired','lost','excited','thirsty'],
+[5,'His directions were so vague that we got lost.','vague','unclear','long','rude','exact'],
+[5,'The ancient coins were fragile, so we held them gently.','fragile','easily broken','valuable','shiny','heavy'],
+[6,'She was reluctant to jump into the cold lake.','reluctant','unwilling','eager','unable','proud'],
+[6,'The evidence was enough to verify his story.','verify','confirm','question','retell','hide'],
+[6,'Rain was scarce, and the crops suffered.','scarce','in short supply','heavy','frightening','late'],
+[7,'The committee reached a unanimous decision.','unanimous','agreed by everyone','rushed','secret','unpopular'],
+[7,'The new rule will mitigate traffic near the school.','mitigate','lessen','increase','measure','reroute'],
+[7,'His candid answer surprised the interviewer.','candid','honest and direct','rehearsed','brief','sweet'],
+[8,'Her argument was so lucid that everyone followed it.','lucid','clear','loud','lengthy','angry'],
+[8,'The town’s growth was inevitable once the railroad arrived.','inevitable','certain to happen','surprising','harmful','slow'],
+[8,'He gave only a cursory glance at the report.','cursory','quick and not thorough','careful','suspicious','admiring']
+];
+// Language extras: [grade, area, type, question, answer, wrong or parts, why]
+const W='Writing',GU='Grammar and usage',ME='Mechanics';
+const LX=[
+[4,ME,'hot','Tap the misspelled word.','freind',['My','freind','brought','a','kite.'],'It is spelled “friend.”'],
+[4,W,'order','Put the sentences in order.',['First, spread peanut butter on the bread.','Next, add jelly on top.','Finally, close the sandwich and eat it.'],[],'“First,” “Next” and “Finally” show the order.'],
+[5,GU,'drop','Each of the players ___ a jersey.','has',['have','having'],'“Each” is singular.'],
+[5,ME,'multi','Choose the TWO sentences with correct capitals.',['Our class read a book about Canada.','On Friday, Dr. Lee will visit.'],['My aunt lives in new York.','We swim every summer at Lake erie.','i like Tuesdays.'],'Names, places and days get capitals.'],
+[6,ME,'hot','Tap the word that needs an apostrophe.','dogs',['The','dogs','leash','is','hanging','by','the','door.'],'The leash belongs to the dog: “dog’s.”'],
+[6,W,'order','Put the sentences in order to make a paragraph.',['Our town needs a safer crosswalk.','For one thing, many students cross there daily.','In addition, drivers often speed on that street.','For these reasons, the town should act soon.'],[],'A claim, two reasons, then a conclusion.'],
+[7,GU,'drop','Neither the coach nor the players ___ ready.','were',['was','is'],'With “nor,” the verb matches the closer subject, “players.”'],
+[7,W,'multi','Choose TWO details that support “Our library should open on Saturdays.”',['Many students cannot visit on weekdays.','Weekend study space is hard to find.'],['The library has a blue door.','Saturdays come after Fridays.','Some books are long.'],'Support has to give a reason for the claim.'],
+[8,GU,'drop','If she ___ here, she would know what to do.','were',['was','is'],'Use “were” for a situation that is not true.'],
+[8,ME,'multi','Choose the TWO correctly punctuated sentences.',['We were tired; however, we kept going.','After lunch, we left.'],['We were tired, however we kept going.','After lunch we, left.','We left, and, went home.'],'A semicolon goes before “however” between two sentences.']
+];
+// More math question types, by grade and MAP area
+const q4=(q,a,w,hint,why)=>Q(q,a,w,hint,why);
+const MORE={
+4:{
+[OA]:[()=>{const n=R(4,9),e=R(6,12);return q4(`${n} bags hold ${e} apples each. How many apples are there?`,n*e,[n+e,n*e-n,n*e+e],'Equal groups means multiply.',`${n} × ${e} = ${n*e}.`)},
+()=>{const d=R(3,8),x=R(4,12);return q4(`${d*x} students make teams of ${d}. How many teams are there?`,x,[d*x-d,x+d,x+1],'Sharing into equal groups means divide.',`${d*x} ÷ ${d} = ${x}.`)}],
+[NUM45]:[()=>{const n=R(1200,9800),h=Math.round(n/100)*100,f=Math.floor(n/100)*100;return q4(`Round ${n} to the nearest hundred.`,h,[h===f?f+100:f,Math.round(n/1000)*1000,Math.round(n/10)*10,h+200],'Look at the tens digit.',`${n} is closest to ${h}.`)},
+()=>{const a=R(1500,8000),b=R(200,1400);return q4(`What is ${a} − ${b}?`,a-b,[a-b+100,a-b-10,a+b],'Regroup if you need to.',`${a} − ${b} = ${a-b}.`)}],
+[MD]:[()=>{const h=R(2,6),m=R(5,55);return q4(`How many minutes are in ${h} hours and ${m} minutes?`,h*60+m,[h*100+m,h+m,h*60],'1 hour is 60 minutes.',`${h} × 60 + ${m} = ${h*60+m}.`)}],
+[GEO]:[()=>q4('What do we call two lines in a plane that never cross?','Parallel',['Perpendicular','Intersecting','Curved'],'Think of train tracks.','Parallel lines stay the same distance apart.')]},
+5:{
+[OA]:[()=>{const a=R(3,9),b=R(2,8);return q4(`Which expression means “add ${a} and ${b}, then multiply by 2”?`,`2 × (${a} + ${b})`,[`2 × ${a} + ${b}`,`${a} + ${b} × 2`,`${a} × ${b} + 2`],'Parentheses show what happens first.',`The sum goes in parentheses, then is doubled.`)}],
+[NUM45]:[()=>{const a=R(11,48),b=R(12,35);return q4(`What is ${a} × ${b}?`,a*b,[a*b+a,a*b-b,a*b+100],'Multiply by the tens and ones separately.',`${a} × ${b} = ${a*b}.`)},
+()=>{const n=R(105,985)/100,x=n*100;return q4(`What is ${N(n)} × 100?`,Math.round(x),[Math.round(x/10)/1,N(n+100),Math.round(x*10)],'Each 10 moves digits one place.',`Multiplying by 100 gives ${Math.round(x)}.`)}],
+[MD]:[()=>{const m=R(2,9);return q4(`How many centimeters are in ${m} meters?`,m*100,[m*10,m*1000,m+100],'1 meter is 100 centimeters.',`${m} × 100 = ${m*100}.`)}],
+[GEO]:[()=>q4('Which shape always has four equal sides and four right angles?','Square',['Rectangle','Rhombus','Trapezoid'],'Both rules must always be true.','Only a square must have both.'),
+()=>{const x=R(2,9),y=R(1,8),u=R(2,6);return q4(`Start at (${x}, ${y}) and move ${u} units up. Where are you?`,`(${x}, ${y+u})`,[`(${x+u}, ${y})`,`(${x}, ${y-u})`,`(${x+u}, ${y+u})`],'Up and down change the second number.',`Add ${u} to y.`)}]},
+6:{
+[OA]:[()=>{const a=R(3,9),x=R(2,9);return q4(`What is the value of ${a}x − 4 when x = ${x}?`,a*x-4,[a+x-4,a*x+4,a*(x-4)],'Replace x with the number.',`${a} × ${x} − 4 = ${a*x-4}.`)},
+()=>{const p=R(2,6),n=R(3,9);return q4(`A runner goes ${p*n} miles in ${n} hours at a steady speed. How many miles per hour is that?`,p,[p*n-n,n,p+1],'Divide distance by time.',`${p*n} ÷ ${n} = ${p}.`)}],
+[RC]:[()=>{const b=R(2,6),k=R(2,5);return q4(`What is ${k} ÷ 1/${b}?`,k*b,[fr(k,b),k+b,fr(b,k)],'Dividing by a fraction is multiplying by its flip.',`${k} × ${b} = ${k*b}.`)}],
+[GEO]:[()=>{const l=R(3,8),w=R(2,6),h=R(2,5),s=2*(l*w+l*h+w*h);return q4(`What is the surface area of a box ${l} by ${w} by ${h} units?`,s,[l*w*h,s/2,s+l*w],'Add the areas of all six faces.',`2 × (${l*w} + ${l*h} + ${w*h}) = ${s}.`)}],
+[SP]:[()=>{const a=R(3,20),r=R(8,30);return q4(`The smallest value in a data set is ${a} and the largest is ${a+r}. What is the range?`,r,[2*a+r,a+r,r+1],'Range is largest minus smallest.',`${a+r} − ${a} = ${r}.`)}]},
+7:{
+[OA]:[()=>{const a=R(2,6),x=R(3,10),b=R(1,9);return q4(`Solve the inequality: ${a}x + ${b} > ${a*x+b}`,`x > ${x}`,[`x < ${x}`,`x > ${a*x}`,`x > ${x+b}`],'Solve it like an equation.',`${a}x > ${a*x}, so x > ${x}.`)},
+()=>{const k=R(3,9),a=R(2,5),b=R(6,12);return q4(`${a} pounds cost $${a*k}. At the same rate, what do ${b} pounds cost?`,'$'+b*k,['$'+(a*k+b),'$'+b*a,'$'+(b*k+k)],'Find the price of one pound first.',`One pound is $${k}, so ${b} pounds cost $${b*k}.`)}],
+[RC]:[()=>{const a=R(3,20),b=R(3,20)+a;return q4(`What is ${a} − ${b}?`,'−'+(b-a),[b-a,'−'+(a+b),a+b],'Picture a number line.',`${b} is bigger, so the answer is negative: −${b-a}.`)}],
+[GEO]:[()=>{const k=R(3,9),a=R(2,8),b=R(9,14);return q4(`A drawing uses 1 cm = ${k} m. A wall is ${b} cm long on the drawing and another is ${a} cm. How much longer is the first wall in real life?`,(b-a)*k+' m',[b-a+' m',(b+a)*k+' m',b*k+' m'],'Find the difference, then scale it.',`(${b} − ${a}) × ${k} = ${(b-a)*k}.`)}],
+[SP]:[()=>{const n=R(2,6)*10,f=R(2,6);return q4(`In a sample, ${f} of 10 students walk to school. About how many of ${n*10} students would you expect to walk?`,f*n,[f*10,n*10-f*n,f+n],'Use the same fraction.',`${f}/10 of ${n*10} is ${f*n}.`)}]},
+8:{
+[OA]:[()=>{const x=R(3,9),y=R(1,x-1);return q4(`x + y = ${x+y} and x − y = ${x-y}. What is x?`,x,[y,x+y,2*x],'Add the two equations.',`2x = ${2*x}, so x = ${x}.`)},
+()=>{const m=R(2,7),b=R(2,9);return q4(`What is the y-intercept of y = ${m}x + ${b}?`,b,[m,m+b,0],'Let x be 0.',`When x = 0, y = ${b}.`)}],
+[RC]:[()=>{const d=R(11,98),e=R(3,6);return q4(`Which is ${d/10} × 10^${e} written as a whole number?`,d*10**(e-1),[d*10**e,d*10**(e-2),d*10**(e+1)],'Move the decimal point right.',`Move it ${e} places.`)}],
+[GEO]:[()=>{const r=R(2,6),h=R(3,9);return q4(`About what is the volume of a cylinder with radius ${r} and height ${h}? Use π ≈ 3.14.`,N(3.14*r*r*h),[N(3.14*r*h),N(6.28*r*h),N(r*r*h)],'Volume = π × r² × h.',`3.14 × ${r*r} × ${h} = ${N(3.14*r*r*h)}.`)},
+()=>{const x=R(2,9),y=R(2,9);return q4(`Point (${x}, ${y}) is reflected over the x-axis. Where does it land?`,`(${x}, −${y})`,[`(−${x}, ${y})`,`(−${x}, −${y})`,`(${y}, ${x})`],'Over the x-axis, up and down flips.',`Only the sign of y changes.`)}],
+[SP]:[()=>q4('A scatter plot’s points fall from left to right in a rough line. What kind of association is this?','Negative',['Positive','None','Nonlinear'],'As x goes up, what does y do?','y goes down as x goes up.')]}
+};
+LANG.push(
+[4,G,'Which word is a noun? “The happy child quickly ran home.”','child','happy','quickly','ran','A noun names a person, place or thing.'],
+[4,CA,'Which word is spelled correctly?','friend','freind','frend','friand','I comes before E in “friend.”'],
+[4,PU,'Which sentence ends with the correct mark?','Where did you put my book?','Where did you put my book.','I put it on the desk?','Please close the door?','A direct question ends with a question mark.'],
+[4,WR,'Which word best completes the sentence? “I was tired, ___ I went to bed.”','so','but','or','because','Going to bed is the result of being tired.'],
+[4,G,'Which is the past tense of “run”?','ran','runned','running','runs','“Run” is irregular.'],
+[5,G,'Which word is an adjective? “She carried a heavy bag up the stairs.”','heavy','carried','bag','up','It describes the bag.'],
+[5,PU,'Which sentence uses a comma correctly with a name?','Carlos, please pass the salt.','Carlos please, pass the salt.','Carlos please pass, the salt.','Car,los please pass the salt.','A comma sets off the name of the person spoken to.'],
+[5,CA,'Which sentence is capitalized correctly?','We read about the Pacific Ocean.','We read about the pacific ocean.','We read about the Pacific ocean.','we read about the Pacific Ocean.','Both words are part of the name.'],
+[5,WR,'Which sentence gives a reason?','I wore boots because it was snowing.','I wore my brown boots.','It snowed on Tuesday.','My boots are by the door.','“Because” introduces the reason.'],
+[5,G,'Choose the correct word: “The team lost ___ first game.”','its','it’s','its’','their’s','“Its” shows ownership.'],
+[6,G,'Which sentence uses the correct comparison?','This path is shorter than that one.','This path is more shorter than that one.','This path is shortest than that one.','This path is more short then that one.','Add -er to compare two things.'],
+[6,PU,'Which sentence punctuates the introductory clause correctly?','When the bell rang, everyone stood up.','When the bell rang everyone, stood up.','When, the bell rang everyone stood up.','When the bell, rang everyone stood up.','A comma follows an opening dependent clause.'],
+[6,WR,'Which sentence would best conclude a paragraph about recycling at school?','Small habits like these can cut down what our school throws away.','Paper is made from trees.','My bin at home is blue.','First, find a bin.','A conclusion wraps up the main point.'],
+[6,CA,'Which word is spelled correctly?','necessary','neccessary','necesary','neccesary','One C, two S’s.'],
+[6,G,'Which word is a preposition? “The cat slept under the warm porch.”','under','cat','slept','warm','It shows where.'],
+[7,G,'Which sentence is a compound-complex sentence?','When it rained, we went inside, and we played cards.','We went inside and played cards.','When it rained, we went inside.','It rained, so we left.','It has two independent clauses and one dependent clause.'],
+[7,PU,'Which sentence uses commas with two adjectives correctly?','It was a long, tiring hike.','It was a, long tiring hike.','It was a long tiring, hike.','It was, a long tiring hike.','The adjectives could be joined with “and.”'],
+[7,WR,'Which transition shows contrast?','nevertheless','furthermore','for instance','consequently','It signals something opposite to what you expect.'],
+[7,G,'Choose the correct word: “There are ___ cars today than yesterday.”','fewer','less','lesser','little','Use “fewer” for things you can count.'],
+[7,CA,'Which word is spelled correctly?','embarrass','embarass','embaras','embarras','Two R’s and two S’s.'],
+[8,G,'Which sentence has a participial phrase?','Waving her hat, Lena crossed the finish line.','Lena waved her hat.','Lena likes to wave.','Waving is fun.','“Waving her hat” describes Lena.'],
+[8,PU,'Which sentence uses an ellipsis to show a trailing thought?','“I just thought maybe…” she said.','“I…just…” is a title.','She… bought milk.','We left at… noon sharp.','The ellipsis shows the sentence fading off.'],
+[8,WR,'Which sentence best answers an opposing view?','Although uniforms cost money, they can cost less than many outfits.','Some people are wrong about uniforms.','Uniforms are blue at many schools.','I like uniforms a lot.','It admits the point, then responds.'],
+[8,G,'Which verb mood is used in “Close the window”?','imperative','indicative','subjunctive','interrogative','It gives a command.'],
+[8,CA,'Which word is spelled correctly?','accommodate','accomodate','acommodate','acomodate','Two C’s and two M’s.']);
+READ.push(
+[4,'Ant Highways','Ants cannot draw maps, yet they find their way to food. When a scout finds something tasty, she drags the tip of her body along the ground on the way home. This leaves a scent trail. Other ants follow it, and if they find food too, they add more scent. A busy trail grows stronger. When the food is gone, ants stop adding scent and the trail fades.',[
+['Main idea','What is the passage mostly about?','How ants use scent to guide each other to food','How ants build nests','Why ants like sweet food','How to draw a map','The details all describe the scent trail.'],
+['Details','What happens when the food is gone?','The trail fades','The trail grows stronger','The scout gets lost','The ants draw a map','The last sentence says so.'],
+['Vocabulary','A “scout” in this passage is an ant that','goes out looking for food','guards the queen','carries eggs','digs tunnels','She finds food and leads others to it.'],
+['Inference','A very strong trail most likely means','many ants have found food there','the food is gone','rain is coming','only one ant used it','Each successful ant adds scent.']]],
+[5,'The Quiet Vote','Our class had to choose between a garden and a reading corner. Malik spoke loudly for the garden, and hands went up around him. Ms. Ortiz stopped us. She passed out slips of paper and asked us to write our choice without talking. When she counted, the reading corner had won by six. Malik looked surprised. I wasn’t. I had raised my hand for the garden too.',[
+['Inference','Why did the narrator raise a hand for the garden at first?','To go along with others','Because the garden was the narrator’s true choice','To be called on','Because Ms. Ortiz asked','The narrator was not surprised that the secret vote differed.'],
+['Main idea','Which theme fits best?','People may choose differently when no one is watching','Gardens are better than books','Loud voices are always right','Voting takes too long','The private vote changed the result.'],
+['Details','Which choice won?','The reading corner','The garden','Both tied','Neither','It won by six.'],
+['Author’s craft','The last sentence is placed at the end to','reveal why the narrator was not surprised','describe the garden','introduce Malik','show the narrator forgot','It explains the sentence before it.']]],
+[6,'Salt on Roads','When road crews spread salt before a storm, they are not heating anything. Salt mixes with water and lowers the temperature at which it freezes, so ice has a harder time forming. The method has limits. In extreme cold, ordinary road salt does little. It also washes into streams, where it can harm fish and plants. Some towns now spray salt water first, which lets them use less.',[
+['Main idea','What is the passage mostly about?','How road salt works and its drawbacks','How snowstorms form','Why fish live in streams','How to heat a road','It explains the method, then its limits.'],
+['Details','Why do some towns spray salt water?','It lets them use less salt','It heats the road','It helps fish grow','It is colder','The last sentence says so.'],
+['Structure','The sentence “The method has limits” mainly','moves from how salt works to its problems','ends the passage','gives an example of a storm','defines a word','What follows lists drawbacks.'],
+['Inference','On an extremely cold night, crews relying only on road salt would likely','still find ice on the road','melt all the ice quickly','harm no streams','need no plows','Salt does little then.']]],
+[7,'The Understudy','For six weeks I learned lines I would never say. That is the job of an understudy, and everyone was kind about it in the way people are kind to furniture they might need. On closing night Priyanka lost her voice. The director found me by the coat rack. I had wanted this so badly that I was unprepared for my first feeling, which was to hope she would recover by curtain.',[
+['Inference','How does the narrator feel when the chance arrives?','Suddenly afraid of what was wished for','Completely thrilled','Angry at the director','Bored with the play','The first feeling was hoping Priyanka would recover.'],
+['Author’s craft','Comparing the narrator to furniture suggests the cast','was polite but did not really notice the narrator','disliked the narrator loudly','depended on the narrator daily','thought the narrator was old','Furniture is kept in case it is needed.'],
+['Vocabulary','An “understudy” is someone who','learns a role to fill in if needed','studies beneath a stage','directs the actors','sews costumes','The narrator learned lines in case.'],
+['Details','Where was the narrator when the director came?','By the coat rack','On the stage','At home','In the audience','The passage says so.']]],
+[8,'Reading the Rings','A tree in a temperate forest usually adds one ring of wood each year, wide when the season is generous and narrow when it is not. Scientists can match the pattern of wide and narrow rings in a living tree to the pattern in an old beam, and then match that beam to older wood still. In this way they have built records reaching back thousands of years. The method does not merely count. It recognizes, much as one might recognize a song from a few bars.',[
+['Main idea','What is the central idea?','Matching ring patterns lets scientists build long records','Trees grow only in good years','Old beams are very strong','Songs help trees grow','The overlapping patterns extend the record.'],
+['Details','What does a narrow ring usually show?','A less favorable season','A very old beam','Two years of growth','A tree that was cut','Narrow rings form when the season is not generous.'],
+['Author’s craft','The comparison to recognizing a song emphasizes that scientists','identify a distinctive pattern','play music in forests','count one ring at a time','guess at random','A few bars identify a whole song.'],
+['Inference','To date an old beam, scientists need','a ring pattern that overlaps with wood of known age','the beam to be from a living tree','only the width of one ring','a written record of the builder','Matching requires shared years.']]]);
+// More questions so every level has plenty to draw from
+READ.push(
+[4,'Snow Day Swap','Eli found a single red mitten on the playground fence. He knew it belonged to someone, so he set it on the bench by the door. At recess the next day it was still there. Eli looked around and spotted Nora wearing one red mitten and one blue one. “Is this yours?” he asked. Nora grinned and slipped it on. “I wondered where it went!” she said.',[
+['Main idea','What is the story mostly about?','A boy helps return a lost mitten','A girl who loves winter','A fence being painted','A playground game','Eli finds the mitten and gives it back.'],
+['Details','Where did Eli first find the mitten?','On the playground fence','On the bench','In his coat','In the classroom','The first sentence tells us.'],
+['Inference','How did Nora feel when she got it back?','Happy','Angry','Bored','Scared','She grinned and was glad to find it.'],
+['Vocabulary','In the passage, “spotted” means','noticed','covered with dots','cleaned','dropped','He looked around and noticed her.']]],
+[4,'Why Ice Floats','Most things get smaller and heavier when they freeze, but water does the opposite. When water turns to ice, it spreads out and takes up more space. This makes ice lighter than the same amount of liquid water, so it floats. Because ice floats, a pond freezes from the top down. Fish can stay alive in the water underneath.',[
+['Main idea','What is the passage mostly about?','Why ice floats and why that matters','How to catch fish','How ponds are made','Why water is wet','Every sentence explains floating ice.'],
+['Details','What happens to water when it freezes?','It takes up more space','It gets heavier','It disappears','It turns green','The passage says it spreads out.'],
+['Inference','Why can fish survive in a frozen pond?','Liquid water stays under the ice','Fish like the cold ice','The pond freezes from the bottom','Ice is warm','The pond freezes from the top down.'],
+['Vocabulary','In the passage, “spreads out” most nearly means','takes up more room','gets smaller','moves away','breaks','It describes ice taking up more space.']]],
+[5,'The Honeybee Dance','When a honeybee finds a field of flowers, it returns to the hive and dances. The bee moves in a figure eight and waggles its body in the middle. The direction of the waggle shows other bees which way to fly, and a longer waggle means the flowers are farther away. Scientists who study the dance say it is one of the few known examples of animals sharing directions.',[
+['Main idea','What is the main idea?','Honeybees use a dance to tell others where food is','Bees build hives out of wax','Flowers grow in fields','Scientists keep bees as pets','The whole passage explains the dance.'],
+['Details','What does a longer waggle tell other bees?','The flowers are farther away','The flowers are closer','It is time to sleep','Rain is coming','The passage says so directly.'],
+['Inference','Why is the dance helpful to the hive?','More bees can find food quickly','It keeps the hive warm','It scares enemies away','It makes honey sweeter','The dance gives directions to food.'],
+['Structure','The last sentence is included to','show why the dance is special','describe how bees fly','explain what scientists eat','list the kinds of flowers','It says very few animals share directions.']]],
+[6,'Tide Pools','At low tide, rocky shores leave behind small pools of seawater. Animals that live there face a hard life. Twice a day the pool is pounded by waves, and then, as the sun beats down, the water heats up and becomes saltier as it evaporates. Sea stars cling to the rocks with hundreds of tiny tube feet, and snails seal themselves inside their shells to keep from drying out. Survival depends on adapting to constant change.',[
+['Main idea','Which sentence states the central idea?','Tide pool animals survive by adapting to change','Sea stars are the strongest animals','Waves are dangerous to swimmers','Snails are slow','The last sentence sums it up.'],
+['Details','How do snails protect themselves from drying out?','They seal themselves inside their shells','They dig into sand','They swim away','They drink the salty water','The passage says so.'],
+['Inference','Why does the water get saltier as the sun heats the pool?','Water evaporates and the salt stays','More salt washes in','Snails make salt','Waves add sand','Evaporation takes away water but not salt.'],
+['Vocabulary','In the passage, “adapting” most nearly means','adjusting to new conditions','running away','growing larger','staying the same','It describes how animals handle change.']]],
+[7,'The Borrowed Bike','Mateo had promised his cousin he would be careful with the bike. He was careful until the hill behind the school, where the road tilted and the pedals seemed to spin on their own. The scrape on the frame was small, no longer than a paperclip, but it was the first thing he saw every time he looked down. That night he practiced three different ways to say it was nothing. Then he knocked on his cousin’s door and said the true thing instead.',[
+['Inference','What can the reader infer about Mateo?','He feels guilty and decides to be honest','He does not care about the bike','He plans to hide the scrape','He is angry at his cousin','He practices excuses but tells the truth.'],
+['Author’s craft','Why does the author mention “three different ways to say it was nothing”?','To show Mateo was tempted to avoid the truth','To show Mateo is good at speeches','To explain how the scrape happened','To describe the cousin’s room','It shows his struggle before choosing honesty.'],
+['Main idea','Which theme fits best?','Telling the truth can be hard but is worth it','Hills are dangerous','Bikes break easily','Cousins always argue','He chooses the true thing in the end.'],
+['Vocabulary','In the passage, “tilted” most nearly means','sloped','froze','shrank','shined','The road sloped downhill.']]],
+[7,'Why We Yawn','Scientists once thought yawning brought extra oxygen to the body, but experiments have not supported that idea. A newer explanation is that a yawn helps cool the brain. A deep breath pulls in cooler air, and the stretching of the jaw increases blood flow. This may explain why people yawn more when they are tired or when the room is warm. Yawns are also contagious, though researchers are still debating why.',[
+['Main idea','What is the central idea?','Researchers have a new explanation for why people yawn','Yawning is harmful','Everyone yawns the same amount','Oxygen cannot be measured','The passage contrasts an old and a newer idea.'],
+['Details','What did experiments find about the oxygen idea?','They did not support it','They proved it','They were never done','They showed it is dangerous','The first sentence says so.'],
+['Structure','The passage is organized as','an old idea, a newer idea, and an open question','a list of steps','two characters talking','a timeline of years','It moves from old to new to unanswered.'],
+['Vocabulary','In the passage, “contagious” most nearly means','spreading from one person to another','painful','secret','very loud','Seeing a yawn makes others yawn.']]],
+[8,'The Last Bus','The bus to Fairmont ran only twice a day, and Ines had missed the first one on purpose. If she took the evening bus, she could tell herself she had tried. She sat on the bench with her suitcase and watched the clock above the pharmacy, which had been wrong for as long as she could remember. When the bus finally hissed to a stop, the driver looked at her bag, then at her, and waited with the door open longer than he had to.',[
+['Inference','What does Ines’s decision to miss the first bus suggest?','She is unsure about leaving','She loves buses','She is late for school','She forgot the time','She missed it “on purpose.”'],
+['Author’s craft','Why does the driver wait with the door open longer than he had to?','He gives her time to decide','He is repairing the door','He wants to leave quickly','He dislikes her bag','He looks at her bag, then at her, and waits.'],
+['Main idea','The passage mainly develops the idea of','hesitation before a big change','travel schedules','a broken clock','a rude driver','Every detail shows her uncertainty.'],
+['Vocabulary','In the passage, “hissed” describes','a sound the bus made','an angry speech','a snake','a storm','It is the sound of the bus stopping.']]],
+[8,'The Ledger','My aunt kept a ledger of every favor she did, and every favor done to her, in neat columns that no one else was allowed to read. After she died, I expected to find debts. Instead, the left column was crowded with names and the right column was nearly empty. Beside each name she had written only a date. It took me a week to understand that she had not been keeping score. She had been keeping a record of who needed her.',[
+['Inference','What do the crowded left column and nearly empty right column suggest?','She gave far more than she received','She owed many people money','She never did favors','She disliked the narrator','Many favors given, few received.'],
+['Main idea','The passage is mainly about','discovering the true purpose of a record','how to keep accounts','how to write dates','a family argument','The narrator’s understanding changes.'],
+['Author’s craft','The shift from “keeping score” to “a record of who needed her” shows','the narrator’s changed understanding','the aunt’s secret anger','the narrator’s money problems','a mistake in the ledger','It reveals a new view of the aunt.'],
+['Vocabulary','In the passage, “ledger” most nearly means','a book of records','a type of pencil','a family tree','a mailbox','She wrote favors and names in it.']]]
+);
+const LITX=['Snow Day Swap','The Borrowed Bike','The Last Bus','The Ledger'];
+VOC.push(
+[4,'The tiny seed grew into a gigantic tree.','gigantic','very large','very old','very green','tiny'],
+[4,'She was weary after the long hike.','weary','tired','excited','hungry','angry'],
+[4,'The soup was too bland, so Dad added salt.','bland','lacking flavor','too hot','very spicy','lumpy'],
+[5,'The detective examined the footprints closely.','examined','looked at carefully','ignored','washed','painted'],
+[5,'Her generous gift surprised everyone.','generous','willing to give','small','broken','selfish'],
+[5,'The path was narrow, so we walked in single file.','narrow','not wide','very long','muddy','steep'],
+[5,'He was reluctant to jump into the cold lake.','reluctant','unwilling','eager','able','allowed'],
+[5,'The scientist recorded her observations in a notebook.','observations','things noticed','mistakes','songs','secrets'],
+[5,'A sudden gust of wind scattered the papers.','scattered','spread in many directions','stacked','burned','folded'],
+[6,'The coach praised her perseverance after the long season.','perseverance','refusing to give up','speed','height','luck'],
+[6,'The mayor’s speech was brief; it lasted only two minutes.','brief','short','boring','loud','confusing'],
+[6,'The ancient ruins attracted curious tourists.','ancient','very old','newly built','crowded','colorful'],
+[6,'He tried to conceal his surprise party plans.','conceal','hide','share','announce','forget'],
+[6,'The two friends had a heated argument, but they soon reconciled.','reconciled','made peace','moved away','shouted','left'],
+[6,'The scientist’s hypothesis was tested in three experiments.','hypothesis','a possible explanation to test','a final result','a tool','a mistake'],
+[7,'The author’s tone was sarcastic, saying the opposite of what she meant.','sarcastic','mocking in a cutting way','very serious','warm and kind','confused'],
+[7,'The lawyer made a compelling argument that persuaded the jury.','compelling','convincing','weak','long','quiet'],
+[7,'The villagers were wary of the stranger who arrived at night.','wary','cautious','delighted','tired','curious'],
+[8,'The scientist’s findings were ambiguous, so they could be read in more than one way.','ambiguous','unclear','proven','wrong','obvious'],
+[8,'The senator’s remarks were deliberate, chosen with great care.','deliberate','done on purpose','accidental','rushed','angry'],
+[8,'The old bridge was precarious, ready to collapse at any moment.','precarious','unsafe','strong','famous','narrow'],
+[8,'The report was thorough, covering every detail.','thorough','complete','short','late','boring'],
+[8,'She tried to mitigate the damage by apologizing right away.','mitigate','make less severe','increase','ignore','measure'],
+[8,'The speaker’s argument was based on a fallacy, so it was not sound.','fallacy','a false or faulty idea','a loud noise','a fact','a joke']
+);
+LANG.push(
+[4,G,'Which word is a noun? “The brave knight rode away.”','knight','brave','rode','away','A noun names a person, place or thing.'],
+[4,G,'Which sentence is in the past tense?','She jumped over the puddle.','She jumps over the puddle.','She will jump over the puddle.','She is jumping over the puddle.','“Jumped” already happened.'],
+[4,G,'Which word is an adjective? “The tiny bird sang.”','tiny','bird','sang','The','An adjective describes a noun.'],
+[4,G,'Which sentence is correct?','Sam and I walked home.','Me and Sam walked home.','Sam and me walked home.','I and Sam walked home.','Use “I” as a subject, and name the other person first.'],
+[4,G,'Which word completes the sentence? “One box, two ___.”','boxes','boxs','box','boxies','Add -es to words ending in x.'],
+[4,PU,'Which sentence ends with the correct punctuation?','Where did you put my coat?','Where did you put my coat.','Where did you put my coat,','Where did you put my coat','A question ends with a question mark.'],
+[4,PU,'Which sentence uses an apostrophe correctly?','The cat’s bowl is empty.','The cats’s bowl is empty.','The cat bowl’s is empty.','The ca’ts bowl is empty.','Add ’s to show one cat owns the bowl.'],
+[4,CA,'Which word is spelled correctly?','friend','freind','frend','friand','I before E in “friend.”'],
+[4,CA,'Which sentence has correct capital letters?','My aunt lives in Denver, Colorado.','my aunt lives in Denver, Colorado.','My Aunt lives in denver, Colorado.','My aunt lives in Denver, colorado.','Capitalize the first word and names of places.'],
+[4,WR,'Which sentence is the best closing for a paragraph about recycling?','Recycling helps keep our planet clean.','I like pizza.','Paper is made from trees.','Some bins are blue.','A closing sums up the main point.'],
+[4,WR,'Which sentence joins these best? “I wanted to play outside. It was raining.”','I wanted to play outside, but it was raining.','I wanted to play outside, so it was raining.','I wanted to play outside, or it was raining.','I wanted to play outside, because it was raining.','“But” shows the contrast.'],
+[4,WR,'Which sentence uses the most exact words?','The puppy tumbled down the grassy hill.','The thing went down the place.','The dog moved.','It did something outside.','Exact words paint a clear picture.'],
+[4,WR,'Which sentence stays on the topic of a paragraph about dolphins?','Dolphins use clicks to talk to each other.','My bike has a flat tire.','Pizza is made with cheese.','Winter begins in December.','It is the only one about dolphins.'],
+[4,WR,'Which is the best first sentence for a story about a lost dog?','Rex was gone, and the gate was wide open.','Dogs are animals.','The end.','I like my dog.','It sets up the problem.'],
+[4,WR,'Which choice fixes the fragment “Because it was late”?','Because it was late, we went home.','Because it was late and.','It was late because.','Late because it.','It needs a complete idea added.'],
+[5,G,'Which word is a verb in “The children laughed loudly”?','laughed','children','loudly','The','A verb shows action.'],
+[5,G,'Which sentence uses “well” correctly?','She sings well.','She sings good.','She sings goodly.','She sing well.','“Well” tells how she sings.'],
+[5,G,'Which word is a preposition? “The cat slept under the table.”','under','cat','slept','table','It shows where the cat slept.'],
+[5,G,'Which word completes the sentence? “Lena packed ___ lunch.”','her','she','hers','herself','“Her” shows that the lunch belongs to Lena.'],
+[5,G,'Which sentence is in the present tense?','The dog barks at the mail carrier.','The dog barked at the mail carrier.','The dog will bark at the mail carrier.','The dog had barked at the mail carrier.','“Barks” is happening now.'],
+[5,PU,'Which sentence is punctuated correctly?','Maria, our new neighbor, waved.','Maria our new neighbor, waved.','Maria, our new, neighbor waved.','Maria our, new neighbor waved.','Extra information gets commas on both sides.'],
+[5,PU,'Which sentence is punctuated correctly?','Yes, I will help you.','Yes I will, help you.','Yes I will help, you.','Yes, I will, help you.','A comma follows “Yes” at the start.'],
+[5,CA,'Which word is spelled correctly?','believe','beleive','belive','beleave','I before E: b-e-l-i-e-v-e.'],
+[5,CA,'Which sentence is capitalized correctly?','On Monday, Dr. Lee read Charlotte’s Web.','on Monday, Dr. Lee read Charlotte’s Web.','On monday, Dr. Lee read Charlotte’s Web.','On Monday, dr. Lee read Charlotte’s Web.','Days, titles of people and names are capitalized.'],
+[5,WR,'Which sentence adds the most detail?','The old red barn creaked in the wind.','The barn was there.','There was a barn.','A building stood.','It gives color, age and sound.'],
+[5,WR,'Which transition fits? “I studied hard. ___, I passed the test.”','Therefore','However','For example','Meanwhile','The passing is a result of studying.'],
+[5,WR,'Which sentence does not belong in a paragraph about volcanoes?','My cousin plays the drums.','Lava is hot melted rock.','Some volcanoes erupt many times.','Ash can fill the sky.','It is off topic.'],
+[5,WR,'Which is the best conclusion for an essay about why dogs make good pets?','For these reasons, dogs make wonderful companions.','Dogs have four legs.','Cats are also nice.','That is a picture of a dog.','A conclusion sums up the argument.'],
+[5,WR,'Which sentence combines these? “The storm was loud. The storm was long.”','The storm was loud and long.','The storm was loud, long, storm.','Loud and the long storm was.','The storm loud and was long.','It joins the two describing words.'],
+[5,WR,'Which sentence uses the strongest verb?','The runner sprinted across the finish line.','The runner went across the finish line.','The runner moved across the finish line.','The runner got across the finish line.','“Sprinted” is exact.'],
+[6,G,'Which sentence uses an adverb?','The students worked quietly.','The quiet students worked.','The students worked in the room.','The students worked and read.','“Quietly” tells how they worked.'],
+[6,G,'Which sentence has a pronoun that matches its noun?','The girls forgot their umbrellas.','The girls forgot her umbrellas.','The girls forgot his umbrellas.','The girls forgot its umbrellas.','“Girls” is plural, so use “their.”'],
+[6,G,'Which sentence is in the present perfect tense?','I have finished my homework.','I finished my homework.','I will finish my homework.','I finish my homework.','Present perfect uses “have” plus a past form.'],
+[6,G,'Which word is the direct object? “Jess kicked the ball.”','ball','Jess','kicked','the','It receives the action.'],
+[6,G,'Which sentence is correct?','They’re planting trees over there.','Their planting trees over there.','There planting trees over their.','They’re planting trees over their.','“They’re” means “they are.”'],
+[6,PU,'Which sentence uses commas correctly with adjectives?','It was a cold, dark night.','It was a cold dark, night.','It was, a cold dark night.','It was a cold, dark, night.','Put a comma between adjectives, but not after the last one.'],
+[6,PU,'Which sentence punctuates the quote correctly?','She asked, “Can we leave now?”','She asked “Can we leave now”?','She asked, “Can we leave now?.”','She asked “, Can we leave now?”','The question mark belongs inside the quotation marks.'],
+[6,CA,'Which word is spelled correctly?','necessary','neccessary','necesary','neccesary','One c and two s’s.'],
+[6,CA,'Which sentence is capitalized correctly?','We read about the Pacific Ocean in Mr. Cho’s class.','We read about the pacific ocean in Mr. Cho’s class.','we read about the Pacific Ocean in Mr. Cho’s class.','We read about the Pacific Ocean in mr. Cho’s class.','Names of oceans and people are capitalized.'],
+[6,WR,'Which sentence best states a claim?','School uniforms should be optional because students express themselves through clothing.','Uniforms are clothes.','Some schools have uniforms.','I wore a blue shirt.','A claim takes a position and gives a reason.'],
+[6,WR,'Which is the best evidence for the claim “Recess helps students learn”?','Studies show students focus better after a break.','Recess is at noon.','The playground has swings.','Some kids prefer lunch.','It connects recess to learning.'],
+[6,WR,'Which revision removes the repetition? “The final end of the story was sad.”','The end of the story was sad.','The final end of the story was very sad.','The final end of the story was sad indeed.','The last final end was sad.','“Final” and “end” mean the same thing.'],
+[6,WR,'Which sentence best fits a paragraph about the benefits of reading daily?','Reading every day builds vocabulary and focus.','Books are sold in many stores.','I read a book once.','Libraries have many shelves.','It names a benefit.'],
+[6,WR,'Which transition shows contrast? “I love pizza. ___, I am allergic to cheese.”','However','Therefore','Also','For example','“However” signals a surprising contrast.'],
+[6,WR,'Which is the best way to begin a persuasive paragraph?','Our school should add a garden because it teaches responsibility.','I do not know what to write.','Gardens have plants.','This is a paragraph.','It states a position with a reason.'],
+[7,G,'Which sentence has a correct comparative form?','This test was easier than the last one.','This test was more easier than the last one.','This test was easyer than the last one.','This test was most easy than the last one.','Change y to i and add -er.'],
+[7,G,'Which sentence has a compound subject?','Maya and Jo built the fort.','Maya built the fort and painted it.','The fort was built by Maya.','Maya built the fort quickly.','Two subjects share one verb.'],
+[7,G,'Which word is a conjunctive adverb? “She studied; therefore, she passed.”','therefore','studied','she','passed','It connects two independent clauses.'],
+[7,G,'Which sentence is a complex sentence?','When the bell rang, we lined up.','The bell rang, and we lined up.','The bell rang.','We lined up and waited.','It has a dependent and an independent clause.'],
+[7,G,'Which sentence uses the correct verb tense?','By the time we arrived, the movie had started.','By the time we arrived, the movie starts.','By the time we arrived, the movie has start.','By the time we arrived, the movie will start.','Past perfect shows what happened before another past event.'],
+[7,PU,'Which sentence uses a hyphen correctly?','She is a well-known author.','She is a well known-author.','She is a wellknown author.','She is a well-known-author.','Hyphenate the two words that work as one adjective.'],
+[7,PU,'Which sentence punctuates the dialogue correctly?','“I can’t wait,” she said, “to see the results.”','“I can’t wait”, she said, “to see the results”.','“I can’t wait,” she said “to see the results.”','“I can’t wait” she said, “to see the results.”','Commas and periods go inside the quotation marks.'],
+[7,CA,'Which word is spelled correctly?','embarrass','embarass','embarras','embarrase','Double r and double s.'],
+[7,CA,'Which sentence uses “its” or “it’s” correctly?','It’s clear that the team lost its focus.','Its clear that the team lost it’s focus.','It’s clear that the team lost it’s focus.','Its clear that the team lost its’ focus.','“It’s” means “it is”; “its” shows ownership.'],
+[7,WR,'Which is the best topic sentence for a paragraph about the causes of the Dust Bowl?','Several factors combined to create the Dust Bowl.','The Dust Bowl was a long time ago.','Dust is made of tiny particles.','Farmers have hard jobs.','It introduces the paragraph’s whole topic.'],
+[7,WR,'Which revision improves the flow? “The park is big. The park is green. The park is popular.”','The big, green park is popular.','The park big green popular.','The park is big, the park is green, the park is popular.','Big park is, green is, popular is.','It combines the sentences smoothly.'],
+[7,WR,'Which source would best support a claim about a city’s population?','A government census report','A friend’s opinion','A comic book','A social media joke','A census is reliable data.'],
+[7,WR,'Which sentence presents a counterclaim fairly?','Some people argue homework is helpful; however, too much can cause stress.','Homework is the worst and everybody knows it.','Some people say homework is okay.','Homework exists.','It names the other view and responds to it.'],
+[7,WR,'Which is a strong closing for an informational essay on honeybees?','In short, honeybees are essential to the food we eat.','Bees are insects.','I saw a bee once.','That is all.','It sums up the main point.'],
+[7,WR,'Which revision removes wordiness? “At this point in time, we are ready.”','We are ready now.','At this point in time, we are ready now.','We are ready at the present moment in time.','Right now at this time we are ready.','“Now” replaces the long phrase.'],
+[8,G,'Which sentence is in the passive voice?','The window was broken by the storm.','The storm broke the window.','The storm is breaking the window.','The storm will break the window.','The subject receives the action.'],
+[8,G,'In “She wanted to dance,” which words form an infinitive?','to dance','wanted','she wanted','dance','An infinitive is “to” plus a verb.'],
+[8,G,'Which sentence contains a participial phrase?','Exhausted from the hike, Tom fell asleep.','Tom fell asleep after the hike.','Tom was tired, so he fell asleep.','Tom hiked and then slept.','“Exhausted from the hike” describes Tom.'],
+[8,G,'Which sentence uses the correct relative pronoun?','The girl who won the race is my cousin.','The girl which won the race is my cousin.','The girl whose won the race is my cousin.','The girl whom won the race is my cousin.','Use “who” as the subject for a person.'],
+[8,G,'Which sentence uses “fewer” or “less” correctly?','We have fewer apples than last week.','We have less apples than last week.','We have lesser apples than last week.','We have least apples than last week.','Use “fewer” for things you can count.'],
+[8,PU,'Which sentence uses semicolons correctly in a list?','We visited Austin, Texas; Reno, Nevada; and Boise, Idaho.','We visited Austin; Texas, Reno; Nevada, and Boise; Idaho.','We visited Austin, Texas, Reno, Nevada; and Boise, Idaho.','We visited; Austin, Texas; Reno Nevada, and Boise Idaho.','Semicolons separate items that already contain commas.'],
+[8,PU,'Which sentence uses parentheses correctly?','The museum (built in 1920) is closed today.','The museum (built in 1920 is closed) today.','The (museum built) in 1920 is closed today.','The museum built (in 1920 is closed today.)','Parentheses wrap only the extra information.'],
+[8,CA,'Which word is spelled correctly?','accommodate','accomodate','acommodate','accomadate','Double c and double m.'],
+[8,CA,'Which sentence is capitalized correctly?','My cousin from the South loves Southern cooking.','My cousin from the south loves southern cooking.','My Cousin from the South loves Southern cooking.','My cousin from the South loves southern Cooking.','Regions and words made from them are capitalized.'],
+[8,WR,'Which thesis is arguable?','Cities should plant more trees because shade lowers heat and improves health.','Trees are tall plants.','This essay is about trees.','Many cities have parks.','It takes a position and gives reasons.'],
+[8,WR,'Which sentence best introduces a quotation?','As the author explains, “Habits shape who we become.”','Habits.','“Habits shape who we become.” Because.','Quote: habits','A lead-in phrase makes the quotation fit smoothly.'],
+[8,WR,'Which detail is the strongest support for “Sleep improves memory”?','In one study, students who slept scored higher on recall tests.','Many people like sleeping.','Beds come in several sizes.','Sleep happens at night.','Study results are specific evidence.'],
+[8,WR,'Which sentence shows cause and effect?','Because the river flooded, the road closed.','The river flooded; the road was long.','The river was wide and the road was paved.','The road closed; rivers are blue.','“Because” links the cause to its effect.'],
+[8,WR,'Which edit fixes the shift in point of view? “When a person studies, you remember more.”','When a person studies, he or she remembers more.','When a person studies, you remembers more.','When you studies, a person remember more.','When a person studies, we remember more.','Keep to one point of view.'],
+[8,WR,'Which sentence is the most concise?','The team won because they practiced.','The team won due to the fact that they practiced a lot.','The team won on account of the reason that they practiced.','The reason the team won was the fact of practice.','It says the same thing in the fewest words.']
+);
+// Parent report: Claude reads the practice results and writes a study plan.
+let sample=null,aiBusy=false,aiOK=false,aiText='',aiErr='';
+window.claude?.use?.('sample').then(f=>{sample=f;if(f&&!S.run&&S.tab==='progress')home()});
+const FREE_REPORTS=3;
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString('en-CA')};
+const reportsLeft=()=>{const r=S.reports;return !r||r.week!==weekKey()?FREE_REPORTS:Math.max(0,FREE_REPORTS-r.n)};
+function useReport(){const w=weekKey();S.reports=S.reports?.week===w?{week:w,n:S.reports.n+1}:{week:w,n:1}}
+function aiData(){
+  const g=S.grade;
+  const log=S.log.filter(l=>l.grade===g).slice(-15).map(l=>`${SUB[l.sub]} ${NAME[l.mode]}: ${l.ok}/${l.n}, estimated RIT ${l.est} plus or minus ${l.se}`);
+  const sk=Object.entries(skills()).map(([a,m])=>`${a}: ${Math.round(m.s*100)}% mastery over ${m.n} questions`);
+  const miss=S.miss.filter(q=>q.grade===g).slice(0,8).map(q=>`[${q.area}] ${q.q} (correct: ${list(q.a)})`);
+  const real=Object.entries(S.rit[g]||{}).map(([k,v])=>`${SUB[k]} ${v}`);
+  return `Grade ${g} practice results.\nSets:\n${log.join('\n')}\nSkills:\n${sk.join('\n')}\nRecently missed:\n${miss.join('\n')||'none'}\nReal school MAP scores: ${real.join(', ')||'not entered'}`;
+}
+function aiCard(){
+  if(typeof SRV!=='undefined'&&SRV)return coachCard();
+  if(!sample)return '';
+  const has=S.log.some(l=>l.grade===S.grade),saved=aiText||S.report?.[S.grade]||'';
+  return `<section class="card"><h2>Parent report by Claude AI</h2>
+  <p>A parent or guardian can have Claude read these results and write a study plan. It uses the parent’s own Claude account, which is for adults 18 and up. It sends scores, skills and missed questions, with no name.</p>
+  ${has?`<label class="check"><input type="checkbox" id="adult" ${aiOK?'checked':''}> I’m the parent or guardian, and this is my account</label>
+  <button class="go" data-act="ai" ${aiOK&&!aiBusy&&reportsLeft()?'':'disabled'}>${aiBusy?'Writing…':saved?'Write a new report':'Write the report'}</button>`:'<p class="fine">Finish the pre-tests first.</p>'}
+  <p class="fine">Free plan: ${reportsLeft()} of ${FREE_REPORTS} reports left this week.</p>${aiErr?`<p role="alert">${esc(aiErr)}</p>`:''}<div id="report">${esc(saved)}</div>${saved?'<p class="fine">AI can make mistakes. Check the advice against school reports.</p>':''}</section>`;
+}
+async function aiRun(){
+  if(!sample||!aiOK||aiBusy||!reportsLeft())return;
+  aiBusy=true;aiErr='';aiText='';const g=S.grade;home();
+  const prompt=`You are helping a parent understand a child's practice results for the MAP Growth test. The RIT numbers are rough estimates from an unofficial practice app with uncalibrated questions, so do not treat them as real scores, and do not read much into small changes or small samples. Write in plain text with no markdown symbols, under 250 words, in warm simple language the child could also read. Give: what is going well, the two skills to work on with the likely mistake pattern, and a one week plan of short daily sessions.\n\n${aiData()}`;
+  try{
+    const res=await sample(prompt,{cache:false,onText:({text})=>{aiText=text;const el=document.querySelector('#report');if(el)el.textContent=text}});
+    aiText='';(S.report??={})[g]=res.text;useReport();save();
+  }catch(e){
+    aiText='';
+    aiErr={not_granted:'Permission was not given, so no report was written.',rate_limited:'Claude is busy or this account hit its limit. Try again later.'}[e?.code]||'The report could not be written. Try again later.';
+  }
+  aiBusy=false;if(!S.run&&S.tab==='progress')home();
+}
+// AI tutor: talks to /api/ai, a small server function that holds the Mistral key.
+// If that function is not there (for example on the plain artifact page), nothing here shows.
+let SRV=false,MISSES=[],coachText='',coachBusy=false,coachErr='';
+fetch('/api/ai',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{SRV=!!j?.ok;if(SRV&&!S.run&&S.welcomed)home()}).catch(()=>{});
+async function callAI(body){
+  const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,lang:S.lang||'en'})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'The AI tutor is not available right now.');
+  return j.text;
+}
+const exBtn=i=>SRV?`<div class="aiex"><button class="plain" data-act="aiex" data-exi="${i}">Explain it with AI</button><p class="note aiout" role="status" hidden></p></div>`:'';
+async function aiExplain(i,btn){
+  const box=btn.parentElement.querySelector('.aiout');
+  let body;
+  if(i==='cur'){const q=current(),r=S.run;body={mode:'explain',grade:S.grade,area:q.area,question:q.q,correct:list(q.a),pick:String(r.val??''),passage:q.passage?.text||''}}
+  else{const m=MISSES[+i];if(!m)return;body={mode:'explain',grade:S.grade,area:m.area||'',question:m.q,correct:m.a,pick:m.pick,passage:''}}
+  btn.disabled=true;btn.textContent='Thinking…';box.hidden=false;box.textContent='';
+  try{box.textContent=await callAI(body)+'\n\nAI-written, so it can make mistakes. If it disagrees with your teacher, trust your teacher.';btn.remove()}
+  catch(e){box.textContent=e.message;btn.disabled=false;btn.textContent='Try again'}
+}
+function coachCard(){
+  const has=S.log.some(l=>l.grade===S.grade),saved=coachText||S.coach?.[S.grade]||'';
+  return `<section class="card"><h2>AI coach</h2>
+  <p>The AI reads your scores, skills and missed questions and tells you what to work on. It never sees your name.</p>
+  ${has?`<button class="go" data-act="aicoach" ${coachBusy?'disabled':''}>${coachBusy?'Thinking…':saved?'Analyze again':'Analyze my progress'}</button>
+  <div class="row left"><input id="askq" maxlength="300" placeholder="Ask about math, reading, language or test tips" aria-label="Ask the AI coach" style="flex:1;min-width:0"><button class="plain" data-act="aiask">Ask</button></div>`:'<p class="fine">Finish the pre-tests first.</p>'}
+  ${coachErr?`<p role="alert">${esc(coachErr)}</p>`:''}<div id="report">${esc(saved)}</div>
+  <p class="fine">AI-written, so it can make mistakes. Your scores are estimates, not official MAP scores.</p></section>`;
+}
+async function coachRun(body){
+  if(coachBusy)return;coachBusy=true;coachErr='';const g=S.grade;home();
+  try{coachText=await callAI(body);(S.coach??={})[g]=coachText;save()}catch(e){coachErr=e.message}
+  coachBusy=false;if(!S.run&&S.tab==='progress')home();
+}
+const aiCoach=()=>coachRun({mode:'coach',grade:S.grade,summary:aiData().slice(0,3500)});
+function aiAsk(){const v=document.querySelector('#askq')?.value.trim();if(!v)return;coachRun({mode:'ask',grade:S.grade,question:v.slice(0,300)})}
+// Tutor chat: lives in memory only, never saved.
+let CHAT=[],chatBusy=false;
+function tutorTab(){
+  return `<section class="card"><h2>AI tutor</h2>
+  <p>Ask about math, reading, language or test tips. Don’t share your name, school or other personal info.</p>
+  <div id="chatlog" role="log" aria-live="polite" style="display:flex;flex-direction:column;gap:10px;max-height:50vh;overflow:auto">
+  ${CHAT.length?CHAT.map(m=>`<p class="${m.role==='user'?'tag':''}" style="${m.role==='user'?'align-self:flex-end;background:var(--soft);color:var(--fg);padding:8px 12px;border-radius:12px;font-size:15px':'white-space:pre-wrap'}">${esc(m.content)}</p>`).join(''):'<p class="fine">Try: “Explain how to add fractions with different bottoms.”</p>'}
+  ${chatBusy?'<p class="fine">Thinking…</p>':''}</div>
+  <div class="row left"><input id="chatin" maxlength="300" placeholder="Type your question" aria-label="Message the AI tutor" style="flex:1;min-width:0"><button class="go" data-act="chatsend" ${chatBusy?'disabled':''}>Send</button></div>
+  ${CHAT.length?'<button class="link" data-act="chatclear">Clear chat</button>':''}
+  <p class="fine">AI-written, so it can make mistakes. If it disagrees with your teacher, trust your teacher.</p></section>`;
+}
+async function chatSend(){
+  const el=document.querySelector('#chatin'),v=el?.value.trim();if(!v||chatBusy)return;
+  CHAT.push({role:'user',content:v.slice(0,300)});chatBusy=true;chatErr='';home();scrollChat();
+  try{CHAT.push({role:'assistant',content:await callAI({mode:'chat',grade:S.grade,messages:CHAT.slice(-8)})})}
+  catch(e){CHAT.push({role:'assistant',content:e.message})}
+  chatBusy=false;home();scrollChat();document.querySelector('#chatin')?.focus();
+}
+let chatErr='';
+const scrollChat=()=>{const l=document.querySelector('#chatlog');if(l)l.scrollTop=l.scrollHeight};
+// Automatic help: explanation after a wrong answer, AI hints, feedback on finished sets, mini-lessons.
+const EXC={};
+const NOTE='\n\nAI-written, so it can make mistakes. If it disagrees with your teacher, trust your teacher.';
+const exAuto=()=>SRV?`<div class="aiex" data-auto="1"><p class="note aiout" role="status">AI help: thinking…</p></div>`:'';
+async function autoEx(){
+  const box=document.querySelector('.aiex[data-auto] .aiout');if(!box||!S.run)return;
+  const q=current(),r=S.run,key=q.id+'|'+r.val;
+  if(EXC[key]){box.textContent='AI help: '+EXC[key];return}
+  const body={mode:'explain',grade:S.grade,area:q.area,question:q.q,correct:list(q.a),pick:String(r.val??''),passage:q.passage?.text||''};
+  try{const t=(await callAI(body))+NOTE;EXC[key]=t;const b2=document.querySelector('.aiex[data-auto] .aiout');if(b2&&S.run&&current()===q)b2.textContent='AI help: '+t}
+  catch(e){const b2=document.querySelector('.aiex[data-auto] .aiout');if(b2)b2.textContent=e.message}
+}
+const hintBox=()=>`<div class="aiex"><button class="plain" data-act="aihint">AI hint</button><p class="note aiout" role="status" hidden></p></div>`;
+async function aiHint(btn){
+  const q=current(),box=btn.parentElement.querySelector('.aiout');
+  btn.disabled=true;btn.textContent='Thinking…';box.hidden=false;box.textContent='';
+  try{box.textContent=await callAI({mode:'hint',grade:S.grade,area:q.area,question:q.q,passage:q.passage?.text||''});btn.remove()}
+  catch(e){box.textContent=e.message;btn.disabled=false;btn.textContent='Try again'}
+}
+const RESC=new WeakMap();
+async function resAI(res){
+  const box=document.querySelector('#resai');if(!box)return;
+  if(RESC.has(res)){box.textContent=RESC.get(res);return}
+  const by=Object.entries(res.by).map(([a,v])=>`${a}: ${v.ok}/${v.n}`).join('; ');
+  const miss=(res.miss||[]).slice(0,5).map(m=>`${m.q} (correct: ${m.a}; student picked: ${m.pick})`).join('\n');
+  const summary=`${NAME[res.mode]}, ${SUB[res.sub]||res.sub}: ${res.ok} of ${res.n} correct.\nBy skill: ${by}\nMissed:\n${miss||'none'}`;
+  try{const t=await callAI({mode:'feedback',grade:S.grade,summary:summary.slice(0,1500)});RESC.set(res,t);const b2=document.querySelector('#resai');if(b2)b2.textContent=t}
+  catch(e){const b2=document.querySelector('#resai');if(b2)b2.textContent=e.message}
+}
+let LESSON={area:'',text:'',busy:false};
+function lessonCard(){
+  if(!SRV||!unlocked())return '';
+  const areas=[...AREAS.math(S.grade),...AREAS.read(),...AREAS.lang()];
+  return `<section class="card"><h2>AI mini-lesson</h2><p>Pick a skill and the AI teaches it in a minute, with an example and a try-it question.</p>
+  <div class="tools">${areas.map(x=>`<button data-act="ailesson" data-skill="${esc(x)}" aria-pressed="${LESSON.area===x}">${esc(x)}</button>`).join('')}</div>
+  ${LESSON.busy?'<p class="fine">Thinking…</p>':''}<div id="lessonout" style="white-space:pre-wrap">${esc(LESSON.text)}</div>${LESSON.text?'<p class="fine">AI-written, so it can make mistakes.</p>':''}</section>`;
+}
+async function aiLesson(area){
+  if(LESSON.busy)return;LESSON={area,text:'',busy:true};home();
+  try{LESSON.text=await callAI({mode:'lesson',grade:S.grade,area:String(area).slice(0,60)})}catch(e){LESSON.text=e.message}
+  LESSON.busy=false;if(!S.run&&S.tab==='learn')home();
+}
+// Study habits: daily challenge, goal tracker, test-date countdown, spaced review, badges
+const dayKey=()=>new Date().toLocaleDateString('en-CA');
+function dailyCard(){
+  if(!unlocked())return '';
+  const done=(S.dailyDone||{})[dayKey()];
+  return `<section class="card"><h3>Daily challenge</h3><p>${done?'Done for today. Come back tomorrow for another.':'Five mixed questions. Finish it today for +25 XP.'}</p><button class="${done?'plain':'go'}" data-mode="daily" data-s="${S.sub}">${done?'Play again':'Start the challenge'}</button></section>`;
+}
+function goalTrack(){
+  const rows=['math','read','lang'].map(k=>{
+    const goal=S.goal[S.grade]?.[k],h=S.log.filter(l=>l.sub===k&&l.grade===S.grade);
+    if(!goal||!h.length)return '';
+    const base=h[0].est,cur=h.at(-1).est,span=Math.max(1,goal-base),prog=clamp(Math.round(100*(cur-base)/span),0,100);
+    return `<p><strong>${SUB[k]}</strong>: ${cur>=goal?'goal reached':goal-cur+' points to go'} <span class="fine">(started ${base}, now ${cur}, goal ${goal})</span></p><progress max="100" value="${cur>=goal?100:prog}" aria-label="${SUB[k]} goal progress"></progress>`;
+  }).join('');
+  return rows?`<section class="card"><h3>Path to your goals</h3>${rows}<p class="fine">Based on estimated RIT scores, not official ones.</p></section>`:'';
+}
+function countdownCard(){
+  if(!S.testDate)return '';
+  const t=new Date(S.testDate+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+  const days=Math.round((t-now)/864e5);
+  if(isNaN(days)||days<0)return '';
+  const plan=days===0?'Test day. Eat breakfast, take your time, and read each question all the way through.':
+    days<=3?'Keep it light: one short set a day and a quick look at what you missed. Sleep matters more now.':
+    days<=7?'Review your missed questions each day and do one Daily challenge.':
+    days<=14?`Take one full test this week, then practice your weakest skill. Aim for ${S.daily} questions a day.`:
+    `Work through your level path and hit ${S.daily} questions a day. Check your growth chart each week.`;
+  return `<section class="card"><h3>${days===0?'MAP test is today':days+' day'+(days===1?'':'s')+' until MAP'}</h3><p>${plan}</p></section>`;
+}
+function dueCard(sub){
+  const now=Date.now(),due=S.miss.filter(q=>q.sub===sub&&q.grade===S.grade&&(!q.at||now-q.at>=2*864e5));
+  if(!due.length)return '';
+  return `<section class="card"><h3>Time to review</h3><p>${due.length} question${due.length>1?'s':''} you missed at least 2 days ago. Seeing them again after a break helps you remember.</p><button class="go" data-mode="redo" data-s="${sub}">Review now</button></section>`;
+}
+function allBadges(streak,total){
+  const cleared=Object.values(S.path||{}).filter(x=>x.pass).length;
+  return [['First set',S.hist.length>=1],['100 questions',total>=100],['500 questions',total>=500],['1,000 questions',total>=1000],
+    ['3-day streak',streak>=3],['7-day streak',streak>=7],['14-day streak',streak>=14],['Perfect set',S.hist.some(h=>h.ok===h.n&&h.n>=8)],
+    ['Full test',S.hist.some(h=>h.mode==='full')],['First level cleared',cleared>=1],['5 levels cleared',cleared>=5],
+    ['Daily challenge',Object.keys(S.dailyDone||{}).length>=1],['7 daily challenges',Object.keys(S.dailyDone||{}).length>=7],
+    ['500 XP',S.xp>=500],['2,000 XP',S.xp>=2000],['Goal reached',['math','read','lang'].some(k=>{const g=S.goal[S.grade]?.[k],l=S.log.filter(x=>x.sub===k&&x.grade===S.grade).at(-1);return g&&l&&l.est>=g})]];
+}
+// AI practice: the server writes questions, then checks them with a second pass before sending them back
+let AIB={busy:false,err:''};
+async function callAIRaw(body){
+  const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,lang:S.lang||'en'})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'The AI tutor is not available right now.');
+  return j;
+}
+function aiPracticeCard(sub){
+  if(!SRV)return '';
+  const areas=AREAS[sub](S.grade),weak=weakAreas(sub)[0]||areas[0],sel=AIB.area&&areas.includes(AIB.area)?AIB.area:weak;
+  const passage=sub==='read';
+  return `<section class="card"><h2>AI practice</h2><p>The AI writes brand new questions for the skill you choose. A second AI pass checks each answer first, and any it can’t confirm are thrown out.</p>
+  <label>Skill <select id="aiarea">${areas.map(a=>`<option ${a===sel?'selected':''}>${esc(a)}</option>`).join('')}</select></label>
+  <button class="go" data-act="aimake" data-kind="set" ${AIB.busy?'disabled':''}>${AIB.busy?'Writing questions…':'Make 5 questions'}</button>
+  ${passage?`<button class="plain" data-act="aimake" data-kind="passage" ${AIB.busy?'disabled':''}>New reading passage with questions</button>`:''}
+  ${AIB.err?`<p role="alert">${esc(AIB.err)}</p>`:''}<p class="fine">AI can make mistakes even after checking. Skip anything that looks wrong.</p></section>`;
+}
+async function aiMake(kind){
+  if(AIB.busy)return;
+  const sub=S.sub,sel=document.querySelector('#aiarea');const area=sel?.value||AREAS[sub](S.grade)[0];AIB.area=area;
+  AIB.busy=true;AIB.err='';home();
+  try{
+    const j=await callAIRaw({mode:'practice',kind,grade:levelFor(sub),sub,area});
+    const set=j.set,passage=set.passage?{title:set.title||'Reading passage',text:set.passage}:undefined;
+    AIQ=set.questions.map((x,i)=>{
+      const q=finishQ({q:x.q,a:x.options[x.answer],w:x.options.filter((_,k)=>k!==x.answer),hint:x.hint||'',why:x.why||''},area,levelFor(sub),passage);
+      q.id='ai'+Date.now()+'-'+i;q.sub=sub;q.ai=true;return q;
+    });
+    AIB.busy=false;start('ai',sub,area);
+  }catch(e){AIB.busy=false;AIB.err=e.message;if(!S.run&&S.tab==='practice')home()}
+}
+// School tools, accessibility, writing feedback, and sharing
+const CONTACT=''; // Add a contact email here before sharing the site with a school.
+const b64=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+const unb64=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
+const stripT=v=>String(v??'').replace(/[<>]/g,'').slice(0,40);
+const numOr=(v,a,b)=>{v=Number(v);return v>=a&&v<=b?Math.round(v):null};
+const inArtifact=()=>!!window.claude;
+let TEACH=[],teachMsg='',shareMsg='',rpMsg={};
+// ----- Accessibility and settings -----
+function v3Me(){
+  const voices=('speechSynthesis' in window?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang));
+  return `<section class="card"><h2>Reading and help</h2>
+  <label class="check"><input type="checkbox" id="dys" ${S.dys?'checked':''}> Easier-to-read font and spacing</label>
+  <label class="check"><input type="checkbox" id="sayall" ${S.sayAll?'checked':''}> Read-aloud on every subject</label>
+  ${'speechSynthesis' in window?`<div class="say"><label>Voice <select id="voice"><option value="">Default</option>${voices.map(v=>`<option value="${esc(v.name)}" ${S.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+  <label>Speed <select id="rate">${[['.8','Slow'],['1','Normal'],['1.25','Fast']].map(([v,n])=>`<option value="${v}" ${String(S.rate||1)===v?'selected':''}>${n}</option>`).join('')}</select></label></div>`:''}
+  <label>AI help language <select id="lang"><option value="en" ${S.lang!=='es'?'selected':''}>English</option><option value="es" ${S.lang==='es'?'selected':''}>Español</option></select></label>
+  <label>My MAP test date <input type="date" id="testdate" value="${esc(S.testDate||'')}"></label></section>
+  <section class="card"><h2>For teachers and families</h2>
+  <button class="plain" data-act="schoolpage">Privacy and info for schools</button>
+  <button class="plain" data-act="reportpage">Progress report to print</button>
+  <button class="plain" data-act="sharecode">Share my progress with my teacher</button>
+  ${shareMsg?`<p role="status" class="fine" style="white-space:pre-wrap;word-break:break-all">${esc(shareMsg)}</p>`:''}
+  <button class="plain" data-act="teacher">Teacher view</button></section>`;
+}
+function sayIt(text){
+  const u=new SpeechSynthesisUtterance(text);
+  const v=S.voice&&speechSynthesis.getVoices().find(x=>x.name===S.voice);if(v)u.voice=v;
+  u.rate=Number(S.rate)||1;speechSynthesis.speak(u);
+}
+function v3Input(t){
+  if(t.id==='dys'){S.dys=t.checked;save();applyLook();return true}
+  if(t.id==='sayall'){S.sayAll=t.checked;save();return true}
+  if(t.id==='voice'){S.voice=t.value;save();return true}
+  if(t.id==='rate'){S.rate=t.value;save();return true}
+  if(t.id==='lang'){S.lang=t.value;save();return true}
+  if(t.id==='writein'){WRITE.text=t.value;return true}
+  return false;
+}
+// ----- Report a problem with a question -----
+const reportBtn=i=>`<div class="aiex"><button class="link" data-act="report" data-rp="${i}">Report a problem with this question</button><div class="note rpout" hidden></div></div>`;
+function reportText(i){
+  let o;
+  if(i==='cur'){const q=current();o={area:q.area,q:q.q,opts:(q.opts||[]).join(' | '),a:list(q.a),why:q.why,passage:q.passage?.title||''}}
+  else{const m=MISSES[+i];if(!m)return '';o={area:m.area||'',q:m.q,opts:'',a:m.a,why:m.why,passage:''}}
+  return `Level Up question report\nGrade: ${S.grade}\nSkill: ${o.area}\n${o.passage?'Passage: '+o.passage+'\n':''}Question: ${o.q}\n${o.opts?'Choices: '+o.opts+'\n':''}Marked correct: ${o.a}\nExplanation shown: ${o.why}\nWhat looks wrong: `;
+}
+function doReport(i,btn){
+  const box=btn.parentElement.querySelector('.rpout'),t=reportText(i);if(!t)return;
+  box.hidden=false;box.innerHTML='<p class="fine">Copy this and send it to your teacher or the site owner. Add what looks wrong at the end.</p><textarea rows="6" readonly></textarea>';
+  const ta=box.querySelector('textarea');ta.value=t;
+  try{navigator.clipboard?.writeText(t).then(()=>{},()=>ta.select())}catch(e){ta.select()}
+}
+// ----- Writing feedback -----
+let WRITE={text:'',out:'',busy:false,err:''};
+const PROMPTS=['Describe a place you know well so a reader can picture it.','Explain how to do something you are good at.','Should students get a longer recess? Give your opinion and two reasons.','Tell about a time you learned something the hard way.','Describe an object without naming it.'];
+function writeCard(){
+  if(!SRV||!unlocked())return '';
+  const pr=PROMPTS[(new Date().getDate()+S.grade)%PROMPTS.length];
+  return `<section class="card"><h2>Writing feedback</h2><p>Try this: ${esc(pr)}</p>
+  <p class="fine">Write 3 to 8 sentences. Don’t include your full name, address or phone number.</p>
+  <textarea id="writein" rows="6" maxlength="900" aria-label="Your writing">${esc(WRITE.text)}</textarea>
+  <button class="go" data-act="aiwrite" ${WRITE.busy?'disabled':''}>${WRITE.busy?'Reading…':'Get feedback'}</button>
+  ${WRITE.err?`<p role="alert">${esc(WRITE.err)}</p>`:''}<div id="writeout" style="white-space:pre-wrap">${esc(WRITE.out)}</div>${WRITE.out?'<p class="fine">AI-written, so it can make mistakes.</p>':''}</section>`;
+}
+async function aiWrite(){
+  const v=(document.querySelector('#writein')?.value||WRITE.text).trim();
+  if(v.length<20){WRITE.err='Write a few more sentences first.';home();return}
+  if(WRITE.busy)return;WRITE={text:v,out:'',busy:true,err:''};home();
+  try{WRITE.out=await callAI({mode:'write',grade:S.grade,text:v.slice(0,900)})}catch(e){WRITE.err=e.message}
+  WRITE.busy=false;if(!S.run&&S.tab==='learn')home();
+}
+// ----- Share with a teacher, and the teacher view -----
+function shareCode(){
+  const g=S.grade,last=k=>S.log.filter(l=>l.sub===k&&l.grade===g).at(-1);
+  const w=Object.entries(skills()).filter(([a,m])=>m.n>=2).sort((x,y)=>x[1].s-y[1].s).slice(0,3).map(([a,m])=>[a,Math.round(m.s*100)]);
+  return 'LU1.'+b64({v:1,n:(S.name||'Student').slice(0,20),g,x:S.xp,e:Object.fromEntries(['math','read','lang'].map(k=>[k,last(k)?.est??null])),
+    t:Object.values(S.days).reduce((a,b)=>a+b,0),a:Object.keys(S.days).sort().at(-1)||'',w});
+}
+function parseCodes(text){
+  const out=[];let bad=0;
+  for(const raw of text.split(/\s+/).filter(Boolean)){
+    try{
+      if(!raw.startsWith('LU1.'))throw 0;
+      const o=unb64(raw.slice(4));
+      out.push({n:stripT(o.n)||'Student',g:numOr(o.g,4,8)||'',x:numOr(o.x,0,1e6)||0,t:numOr(o.t,0,1e6)||0,a:stripT(o.a),
+        e:{math:numOr(o.e?.math,100,350),read:numOr(o.e?.read,100,350),lang:numOr(o.e?.lang,100,350)},
+        w:(Array.isArray(o.w)?o.w:[]).slice(0,3).map(p=>[stripT(p?.[0]),numOr(p?.[1],0,100)??0])});
+    }catch(e){bad++}
+  }
+  return {out,bad};
+}
+function teacherScreen(){
+  const rows=TEACH.map(s=>`<tr><td>${esc(s.n)}</td><td>${s.g}</td><td>${s.e.math??'–'}</td><td>${s.e.read??'–'}</td><td>${s.e.lang??'–'}</td><td>${s.t}</td><td>${esc(s.a||'–')}</td><td>${esc(s.w.map(p=>p[0]).join(', ')||'–')}</td></tr>`).join('');
+  const cnt={};TEACH.forEach(s=>s.w.slice(0,1).forEach(([a])=>{if(a)cnt[a]=(cnt[a]||0)+1}));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  app.innerHTML=`<div class="bar"><button class="link" data-act="home">Back</button></div>
+  <section class="card"><h2>Teacher view</h2><p>Students copy a code from Me, then Share my progress with my teacher. Paste one code per line. Nothing is uploaded or stored: the codes stay on this screen until you close it.</p>
+  <textarea id="codes" rows="5" aria-label="Student codes" placeholder="Paste student codes here"></textarea>
+  <div class="row left"><button class="go" data-act="addcodes">Add students</button><button class="plain" data-act="clearcodes">Clear</button>${TEACH.length?'<button class="plain" data-act="csv">Copy as spreadsheet text</button>':''}</div>
+  ${teachMsg?`<p role="status">${esc(teachMsg)}</p>`:''}</section>
+  ${TEACH.length?`<section class="card"><h3>${TEACH.length} student${TEACH.length>1?'s':''}</h3><div class="scroll"><table><thead><tr><th>Name</th><th>Grade</th><th>Math</th><th>Reading</th><th>Language</th><th>Questions</th><th>Last active</th><th>Weakest skills</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="fine">Scores are unofficial estimated RIT values from practice, not NWEA scores.</p></section>
+  ${top.length?`<section class="card"><h3>Class focus</h3>${top.map(([a,n])=>`<p>${esc(a)}: weakest skill for ${n} student${n>1?'s':''}</p>`).join('')}</section>`:''}`:''}`;
+  scrollTo(0,0);
+}
+function csvText(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  return [['Name','Grade','Math RIT','Reading RIT','Language RIT','Questions','Last active','Weakest skills'].map(q).join(','),...TEACH.map(s=>[s.n,s.g,s.e.math??'',s.e.read??'',s.e.lang??'',s.t,s.a,s.w.map(p=>p[0]).join('; ')].map(q).join(','))].join('\n');
+}
+// ----- Printable report -----
+function reportPage(){
+  const g=S.grade,tot=Object.values(S.days).reduce((a,b)=>a+b,0);
+  const rows=['math','read','lang'].map(k=>{const l=S.log.filter(x=>x.sub===k&&x.grade===g),last=l.at(-1);
+    return `<tr><td>${SUB[k]}</td><td>${last?last.est:'–'}</td><td>${NORM[k][g][season()]}</td><td>${S.rit[g]?.[k]||'–'}</td><td>${S.goal[g]?.[k]||'–'}</td><td>${l.length}</td></tr>`}).join('');
+  const sk=Object.entries(skills()).filter(([a,m])=>m.n>=2).sort((x,y)=>y[1].s-x[1].s);
+  const strong=sk.filter(([a,m])=>m.s>=.75).map(([a])=>a),weak=sk.filter(([a,m])=>m.s<.6).map(([a])=>a);
+  app.innerHTML=`<div class="bar noprint"><button class="link" data-act="home">Back</button>${inArtifact()?'':'<button class="go" data-act="print">Print or save as PDF</button>'}</div>
+  <section class="card"><h1>Progress report</h1><p><strong>${esc(S.name||'Student')}</strong> · Grade ${g} · ${new Date().toLocaleDateString()}</p>
+  <div class="scroll"><table><thead><tr><th>Subject</th><th>Estimated RIT</th><th>Grade ${g} middle score</th><th>Real school score</th><th>Goal</th><th>Sets scored</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p><strong>${tot}</strong> questions answered · <strong>${S.xp}</strong> XP · <strong>${S.hist.length}</strong> sets completed</p>
+  <p><strong>Doing well:</strong> ${strong.length?esc(strong.join(', ')):'Keep practicing to see strengths.'}</p>
+  <p><strong>To practice next:</strong> ${weak.length?esc(weak.join(', ')):'Nothing stands out yet.'}</p>
+  ${S.coach?.[g]?`<h3>AI coach notes</h3><p style="white-space:pre-wrap">${esc(S.coach[g])}</p>`:''}
+  <p class="fine">Estimated RIT values come from an unofficial practice site with questions that have not been tested on students the way NWEA’s have. They are not MAP Growth scores.</p></section>`;
+  scrollTo(0,0);
+}
+// ----- School information and privacy -----
+function schoolPage(){
+  app.innerHTML=`<div class="bar"><button class="link" data-act="home">Back</button></div>
+  <section class="card"><h1>Level Up: information for schools and families</h1>
+  <p>Level Up is a free practice site for students in grades 4 to 8 preparing for the MAP Growth test. It is not made by or connected to NWEA, and it is not a school records system.</p>
+  <h3>What students can do</h3><ul><li>Take short pre-tests, then practice by level, skill and daily challenge</li><li>See estimated RIT scores and growth charts</li><li>Get written explanations, hints and lessons from an AI tutor, when the AI features are turned on</li></ul>
+  <h3>What we collect</h3><ul><li>No accounts, passwords, emails or ads</li><li>Name, grade, scores and progress are saved only in the student’s own browser. They can erase it any time in Me, Start over</li><li>Progress is shared with a teacher only if the student copies a code and gives it to them</li></ul>
+  <h3>About the AI tutor</h3><ul><li>When a student asks for AI help, the site sends the question text, the student’s answer, the skill name, the grade, and for the coach a summary of scores. It never sends the student’s name</li><li>Requests go through this site’s own server to an AI provider (Mistral AI) that writes the reply. Providers keep their own logs under their own policies, so the school should read them</li><li>Students are told not to type personal details, and the AI is instructed to refuse off-topic requests and personal information. No filter is perfect</li><li>AI answers can be wrong. Each one is labeled, and students are told to trust their teacher</li></ul>
+  <h3>Accuracy</h3><ul><li>The questions were written for this site and have not been tested on students. RIT scores here are estimates for practice. They are not MAP scores</li><li>A teacher should review the question set before classroom use. A review sheet is available from the site owner, and students can report any question that looks wrong</li></ul>
+  <h3>Access</h3><ul><li>Large text, easier-to-read font, dark and light colors, read-aloud with voice choice, calculator and line reader tools, and AI help in Spanish</li></ul>
+  <h3>Students under 13</h3><p>Children’s privacy laws such as COPPA may apply to sites used by students under 13. A school or parent should decide whether to use the AI features, and the site owner should confirm this with the school’s technology or privacy staff before classroom use.</p>
+  ${CONTACT?`<p><strong>Contact:</strong> ${esc(CONTACT)}</p>`:''}</section>`;
+  scrollTo(0,0);
+}
+function v3Click(d,b){
+  switch(d.act){
+    case 'schoolpage':schoolPage();return true;
+    case 'reportpage':reportPage();return true;
+    case 'teacher':teachMsg='';teacherScreen();return true;
+    case 'print':window.print();return true;
+    case 'sharecode':{const c=shareCode();shareMsg=c;try{navigator.clipboard?.writeText(c).then(()=>{shareMsg='Copied. Paste it to your teacher:\n'+c;if(S.tab==='me'&&!S.run)home()},()=>{})}catch(e){}home();return true}
+    case 'addcodes':{const {out,bad}=parseCodes(document.querySelector('#codes').value);TEACH=[...TEACH,...out];teachMsg=`${out.length} added${bad?`, ${bad} not recognized`:''}.`;teacherScreen();return true}
+    case 'clearcodes':TEACH=[];teachMsg='';teacherScreen();return true;
+    case 'csv':{const t=csvText();teachMsg='Spreadsheet text is below.';teacherScreen();const ta=document.querySelector('#codes');ta.value=t;ta.select();try{navigator.clipboard?.writeText(t)?.catch(()=>{})}catch(e){}return true}
+    case 'report':doReport(d.rp,b);return true;
+    case 'aiwrite':aiWrite();return true;
+  }
+  return false;
+}
+// Welcome screen, lessons, flashcards, speed round, saved questions, goals and settings
+const LESSONS={
+'Operations and algebraic thinking':[['Do parentheses first, then × and ÷, then + and −.','To solve an equation, undo steps in reverse order.','Check your answer by putting it back in.'],'3x + 4 = 19 → 3x = 15 → x = 5'],
+'Number and operations':[['Line up decimal points when adding or subtracting.','Fractions need the same bottom number before you add.','Estimate first so you can spot a wild answer.'],'1/2 + 1/3 = 3/6 + 2/6 = 5/6'],
+'Measurement and data':[['Perimeter goes around. Area covers inside.','1 foot = 12 inches. 1 meter = 100 centimeters.','Mean means add them all, then divide by how many.'],'A 5 by 3 rectangle has perimeter 16 and area 15.'],
+'Geometry':[['A triangle’s angles add to 180°.','Triangle area is half of base × height.','Right triangles follow a² + b² = c².'],'Base 8, height 5 → area = ½ × 8 × 5 = 20'],
+'Real and complex numbers':[['Percent means out of 100.','Same base multiplied: add the exponents.','Irrational numbers never end or repeat, like π.'],'30% of 80 = 0.30 × 80 = 24'],
+'Statistics and probability':[['Median is the middle after sorting.','Probability = wanted outcomes ÷ all outcomes.','In y = mx + b, m is the slope and b is the start.'],'2 red out of 8 marbles → 2/8 = 1/4'],
+'Literary text':[['Ask what the character wants and what changes.','An inference needs a clue you can point to.','A theme is a lesson, not just the topic.'],'“She slammed the door.” You can infer she is upset.'],
+'Informational text':[['The main idea covers the whole passage, not one detail.','Go back to the text to prove a detail.','Watch for words like “but”; the point often follows.'],'Choices that are true but too narrow are not the main idea.'],
+'Vocabulary':[['Read the whole sentence for clues.','Put your guess in place of the word and reread.','Look for parts you know, like un-, re- or -less.'],'“The weary hikers sat down.” Sitting down hints at tired.'],
+'Writing':[['A topic sentence covers the whole paragraph.','Cut sentences that are off topic.','Pick the clearest, shortest wording that keeps the meaning.'],'“Due to the fact that” → “Because”'],
+'Grammar and usage':[['Find the real subject before choosing the verb.','To check “me” or “I,” remove the other person.','Keep the same verb tense.'],'The box of pens is heavy. The subject is “box.”'],
+'Mechanics':[['Commas separate items in a list.','It’s = it is. Its = belonging to it.','A semicolon joins two complete sentences.'],'We packed bread, fruit, and water.']};
+const FORMULAS=[['Area of a rectangle','length × width'],['Perimeter of a rectangle','2 × (length + width)'],['Area of a triangle','½ × base × height'],['Circumference of a circle','2 × π × radius'],['Area of a circle','π × radius²'],['Volume of a box','length × width × height'],['Pythagorean theorem','a² + b² = c²'],['Slope','change in y ÷ change in x'],['Mean','sum ÷ how many'],['Probability','wanted outcomes ÷ all outcomes']];
+const NEED=0.8;
+const pathStore=()=>S.path??={};
+function pathLevels(sub){const g=S.grade;return AREAS[sub](g).flatMap(a=>[['Warm-up',g-1],['Core',g],['Challenge',g+1]].map(([name,d])=>({area:a,name,diff:clamp(d,4,8)})))}
+const lvlKey=(g,sub,i)=>g+sub+i;
+function passed(sub,i){
+  const L=pathLevels(sub)[i],p=pathStore()[lvlKey(S.grade,sub,i)],m=skills()[L.area];
+  return !!p?.pass||(L.name==='Warm-up'&&m&&m.n>=3&&m.s>=.8);
+}
+function pathCard(sub){
+  const L=pathLevels(sub),done=L.filter((_,i)=>passed(sub,i)).length;
+  return `<section class="card"><h2>Your path</h2><p class="fine">${done} of ${L.length} levels passed. Get 8 of 10 right to unlock the next level.</p>
+  ${L.map((l,i)=>{const p=pathStore()[lvlKey(S.grade,sub,i)],open=i===0||passed(sub,i-1),ps=passed(sub,i);
+    return `<button class="area" data-lvl="${sub}|${i}" ${open?'':'disabled'}><span>Level ${i+1} · ${esc(l.area)} · ${l.name}</span><small>${ps?'✓ Passed':!open?'Locked':p?'Best '+p.best+'/'+p.n:'Open'} ›</small></button>`}).join('')}</section>`;
+}
+function lessonScreen(sub,i){
+  const L=pathLevels(sub)[i],[tips,ex]=LESSONS[L.area];
+  app.innerHTML=`<div class="bar"><button class="link" data-act="home">Back</button></div><section class="card"><p class="tag">Level ${i+1} · ${L.name}</p><h2>${esc(L.area)}</h2>
+  <ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul><p><strong>Example:</strong> ${ex}</p><p>10 questions. Get 8 right to pass.</p>
+  <button class="go" data-act="lvlgo" data-lvl="${sub}|${i}">Start level</button></section>`;scrollTo(0,0);
+}
+function levelBanner(res){
+  const {sub,idx,pass,need,gain}=res.lvl,next=idx+1<pathLevels(sub).length?idx+1:null;
+  return pass?`<h2>Level passed!</h2><p>${gain?'+50 XP. ':''}${next!==null?'The next level is open.':'That was the last level for this grade.'}</p>${next!==null?`<button class="go" data-lvl="${sub}|${next}">Next level</button>`:''}`
+    :`<h2>Not yet</h2><p>You need ${need} right to pass. Review what you missed, then try again.</p><button class="go" data-lvl="${sub}|${idx}">Try again</button>`;
+}
+let card=null,game=null,confirmReset=false,note='';
+function welcome(){
+  app.innerHTML=`<section class="card"><h1>Level Up</h1><h2>Welcome! Who’s practicing?</h2>
+  <label for="name">Your first name</label><input id="name" maxlength="20" autocomplete="given-name" value="${esc(S.name||'')}">
+  <p id="gl">Your grade</p><div class="grades" role="group" aria-labelledby="gl">${[4,5,6,7,8].map(g=>`<button data-pickgrade="${g}" aria-pressed="${S.grade===g}">${g}</button>`).join('')}</div>
+  <button class="go" data-act="begin">Let’s go</button><p class="note" id="werr" role="alert" hidden>Type your first name to start.</p>
+  <p class="fine">Your name stays in this browser.</p></section>`;
+}
+const level=()=>1+Math.floor((S.xp||0)/200);
+function applyLook(){
+  const d=document.documentElement;
+  if(S.theme){d.dataset.theme=S.theme;S.themed=true}else if(S.themed){delete d.dataset.theme;S.themed=false}
+  app.classList.toggle('large',!!S.large);app.classList.toggle('dys',!!S.dys);
+}
+function deck(kind){
+  if(kind==='vocab')return shuf(VOC.filter(v=>Math.abs(v[0]-S.grade)<=1).map(v=>[v[2],`${v[3]}. “${v[1]}”`]));
+  return shuf(FORMULAS);
+}
+function learnTab(){
+  if(!unlocked())return '<section class="card"><h2>Learn is locked</h2><p>Finish both pre-tests to open lessons, flashcards and the speed round.</p></section>';
+  if(card){const [front,back]=card.cards[0];return `<section class="card"><p class="tag">${card.cards.length} left</p><button class="flash" data-act="flip">${esc(card.back?back:front)}<small>${card.back?'Answer':'Tap to flip'}</small></button>
+    <div class="row">${card.back?'<button class="plain" data-act="again">Again</button><button class="go" data-act="got">Got it</button>':''}</div><button class="link" data-act="stop">Done</button></section>`}
+  if(game)return game.over?`<section class="card"><h2>Time!</h2><p class="big">${game.score}<small> correct</small></p><p>Your best for grade ${S.grade}: ${S.best[S.grade]}</p><button class="go" data-act="speed">Play again</button><button class="link" data-act="stop">Done</button></section>`
+    :`<section class="card"><p class="tag"><span id="time">${game.left}</span> seconds · score ${game.score}</p><p class="big">${game.q}</p><form id="gform" class="row left"><input id="gin" inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="go">Enter</button></form><button class="link" data-act="stop">Stop</button></section>`;
+  const sub=S.sub;
+  return `<section class="card"><h2>Games and cards</h2><button class="go" data-act="speed">60-second math sprint</button><button class="plain" data-deck="vocab">Vocabulary flashcards</button><button class="plain" data-deck="formulas">Math formula flashcards</button></section>
+  <nav aria-label="Lesson subject">${Object.entries(SUB).map(([k,v])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${v}</button>`).join('')}</nav>
+  <section class="card"><h3>Mini lessons</h3>${AREAS[sub](S.grade).map(a=>{const [tips,ex]=LESSONS[a];return `<details><summary>${a}</summary><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul><p><strong>Example:</strong> ${ex}</p><button class="plain" data-area="${a}">Practice this</button></details>`}).join('')}</section>
+  ${sub==='math'?`<section class="card"><details><summary>Formula sheet</summary>${FORMULAS.map(([n,f])=>`<p>${n}: <strong>${f}</strong></p>`).join('')}</details></section>`:''}
+  <section class="card"><h3>Saved questions</h3>${S.saved.length?S.saved.map((q,i)=>`<details><summary>${math(q.q)}</summary>${q.passage?`<p class="fine">From “${esc(q.passage)}”</p>`:''}<p>Answer: <strong>${math(q.a)}</strong><br>${math(q.why)}</p><button class="link" data-unsave="${i}">Remove</button></details>`).join(''):'<p class="fine">Tap “Save for later” on a practice question to keep it here.</p>'}</section>`;
+}
+function nextSprint(){
+  const g=S.grade,a=R(3,g<6?12:15),b=R(3,12),k=R(0,g<6?2:3);
+  const [q,ans]=k===0?[`${a} × ${b}`,a*b]:k===1?[`${a*b} ÷ ${a}`,b]:k===2?[`${a*7} + ${b*9}`,a*7+b*9]:[`−${a} + ${b+20}`,b+20-a];
+  game.q=q;game.ans=ans;
+}
+function stopGame(){if(game?.timer)clearInterval(game.timer);game=null}
+function startSprint(){
+  stopGame();game={left:60,score:0,end:Date.now()+60000};nextSprint();
+  game.timer=setInterval(()=>{
+    game.left=Math.max(0,Math.ceil((game.end-Date.now())/1000));
+    const t=document.querySelector('#time');if(t)t.textContent=game.left;
+    if(!game.left){clearInterval(game.timer);game.over=true;S.best[S.grade]=Math.max(S.best[S.grade]||0,game.score);S.xp+=game.score*2;save();if(S.tab==='learn'&&!S.run)home()}
+  },250);
+  home();document.querySelector('#gin')?.focus();
+}
+function goalCard(){
+  return `<section class="card"><h2>My goals</h2><p>Pick the RIT score you’re aiming for.</p>${['math','read','lang'].map(k=>{
+    const goal=S.goal[S.grade]?.[k],last=S.log.filter(l=>l.sub===k&&l.grade===S.grade).at(-1)?.est;
+    return `<label class="check">${SUB[k]} <input class="rit" data-goal="${k}" inputmode="numeric" maxlength="3" value="${goal||''}"></label>${goal&&last?`<p class="fine">${last>=goal?'Latest estimate has reached your goal.':goal-last+' points to go, based on your latest estimate of '+last+'.'}</p>`:''}`}).join('')}<button class="plain" data-act="goals">Save goals</button></section>`;
+}
+function plansCard(){
+  return `<section class="card"><h2>Plans</h2>
+  <div class="plan"><h3>Free</h3><ul><li>Pre-tests, practice, full tests and skill drills</li><li>Lessons, flashcards and the math sprint</li><li>Score log and growth charts</li><li>${FREE_REPORTS} parent AI reports a week</li></ul><p><strong>$0</strong></p></div>
+  <div class="plan"><h3>Premium <span class="tag">Not on sale yet</span></h3><ul><li>Everything in Free</li><li>More AI reports each week</li><li>First access to new AI features</li></ul><p><strong>$1.99 a month</strong> (planned)</p></div>
+  <p class="fine">Premium can’t be bought here yet. Billing needs a parent or guardian to own the account and a secure payment service, which this page doesn’t have. Don’t type payment details into any page that claims to sell it.</p></section>`;
+}
+function meTab(){
+  return `${goalCard()}${plansCard()}
+  <section class="card"><h2>Settings</h2><label for="rename">Name</label><input id="rename" maxlength="20" value="${esc(S.name)}">
+  <label>Colors <select id="theme">${[['','Match my device'],['light','Light'],['dark','Dark']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>Daily goal <select id="daily">${[10,20,30,50].map(n=>`<option ${S.daily===n?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label class="check"><input type="checkbox" id="large" ${S.large?'checked':''}> Bigger text</label></section>
+  ${v3Me()}
+  <section class="card"><h2>Move to another device</h2><p>Copy your backup code, then paste it on the other device.</p><button class="plain" data-act="backup">Copy backup code</button>
+  <textarea id="code" rows="3" aria-label="Backup code" placeholder="Paste a backup code here"></textarea><button class="plain" data-act="restore">Restore from code</button>${note?`<p role="status">${note}</p>`:''}</section>
+  <section class="card"><h2>Start over</h2>${confirmReset?'<p>This erases your name, scores and progress.</p><button class="go" data-act="wipe">Yes, erase everything</button><button class="link" data-act="keep">Keep my progress</button>':'<button class="link" data-act="reset">Erase my progress</button>'}</section>`;
+}
+const toCode=()=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({...S,run:null}))));
+// A pasted code is untrusted: strip angle brackets and force numbers where numbers are drawn
+function fromCode(code){
+  const bytes=Uint8Array.from(atob(code.trim()),c=>c.charCodeAt(0));
+  const clean=v=>typeof v==='string'?v.replace(/[<>]/g,''):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[clean(k),clean(x)])):v;
+  const d=clean(JSON.parse(new TextDecoder().decode(bytes)));
+  if(!d||typeof d.name!=='string'||!Array.isArray(d.log)||![4,5,6,7,8].includes(d.grade))throw 0;
+  d.log=d.log.filter(l=>['time','grade','ok','n','est','se'].every(k=>Number.isFinite(l[k])));
+  for(const key of ['rit','goal'])for(const g of Object.values(d[key]||{}))for(const k in g)g[k]=Number(g[k])||0;
+  d.xp=Number(d.xp)||0;d.run=null;return d;
+}
+let LV=null;
+function plusClick(d){
+  if(d.act==='lvlgo'){const [s,i]=d.lvl.split('|'),L=pathLevels(s)[+i];LV={idx:+i,diff:L.diff};start('level',s,L.area);return true}
+  if(d.lvl&&!d.act){const [s,i]=d.lvl.split('|');lessonScreen(s,+i);return true}
+  if(d.pickgrade){S.grade=+d.pickgrade;S.name=document.querySelector('#name').value;welcome()}
+  else if(d.act==='begin'){const n=document.querySelector('#name').value.trim();if(!n){document.querySelector('#werr').hidden=false;return true}S.name=n;S.welcomed=true;S.tab='home';save();home()}
+  else if(d.deck){card={cards:deck(d.deck),back:false};home()}
+  else if(d.act==='flip'){card.back=!card.back;home()}
+  else if(d.act==='got'||d.act==='again'){const c=card.cards.shift();if(d.act==='again')card.cards.push(c);else{S.xp+=2;save()}card.back=false;if(!card.cards.length)card=null;home()}
+  else if(d.act==='speed')startSprint();
+  else if(d.act==='stop'){card=null;stopGame();home()}
+  else if(d.act==='star'){const q=current();if(!S.saved.some(x=>x.id===q.id))S.saved=[{id:q.id,q:q.q,a:list(q.a),why:q.why,passage:q.passage?.title},...S.saved].slice(0,50);save();quiz()}
+  else if(d.unsave!==undefined){S.saved.splice(+d.unsave,1);save();home()}
+  else if(d.act==='goals'){document.querySelectorAll('[data-goal]').forEach(i=>{const v=+i.value,g=S.goal[S.grade]??={};if(v>=100&&v<=350)g[i.dataset.goal]=v;else delete g[i.dataset.goal]});save();home()}
+  else if(d.act==='backup'){const c=toCode(),box=document.querySelector('#code');box.value=c;const manual=()=>{box.select()};
+    if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{box.placeholder='Copied'},manual);else manual()}
+  else if(d.act==='restore'){try{const data=fromCode(document.querySelector('#code').value);Object.assign(S,data);note='Restored.';save()}catch(e){note='That code didn’t work. Copy the whole thing and try again.'}home()}
+  else if(d.act==='reset'){confirmReset=true;home()}
+  else if(d.act==='keep'){confirmReset=false;home()}
+  else if(d.act==='wipe'){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();confirmReset=false;note='';welcome()}
+  else return false;
+  return true;
+}
+const SUB={math:'Math',read:'Reading',lang:'Language usage'};
+const TYPE={mc:'Choose one',multi:'Choose two',text:'Type your answer',order:'Tap in order',hot:'Tap the text',drop:'Choose from the menu'};
+const KEY='levelup-v3';
+const fresh=()=>({path:{},reports:null,grade:6,sub:'math',tab:'home',hist:[],skill:{},lv:{},miss:[],seen:[],days:{},rit:{},done:{},log:[],run:null,name:'',welcomed:false,xp:0,saved:[],best:{},goal:{},theme:'',large:false,daily:20});
+let S=fresh();
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+S.hist.filter(h=>h.mode==='pre').forEach(h=>S.done[h.grade+h.sub]=true);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.querySelector('#app');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const math=s=>esc(s).replace(/\^(\d+)/g,'<sup>$1</sup>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const list=a=>Array.isArray(a)?a.join(' → '):a;
+
+function finishQ(x,area,level,passage){
+  const type=x.type||'mc';
+  const q={type,q:x.q,hint:x.hint||'',why:x.why||'Look back at the passage for proof.',area,level,passage};
+  if(type==='order'){q.a=x.a;do{q.opts=shuf(x.a)}while(q.opts.join()===x.a.join())}
+  else if(type==='multi'){q.a=x.a.map(String);q.opts=shuf([...q.a,...shuf(x.w).slice(0,3)])}
+  else if(type==='hot'){q.a=x.a;q.opts=x.w}
+  else{
+    q.a=''+x.a;
+    let w=shuf([...new Set(x.w.map(String))].filter(v=>v!==q.a)).slice(0,type==='drop'?2:3);
+    for(let k=1;type==='mc'&&w.length<3;k++){const m=q.a.match(/\d+/);const v=m?q.a.replace(m[0],+m[0]+k):'None of these';if(v!==q.a&&!w.includes(v))w.push(v);else if(!m)break}
+    q.opts=shuf([q.a,...w]);
+  }
+  return q;
+}
+function mathQ(g,area){
+  const alt=g<6?{[RC]:NUM45,[SP]:MD}:{[NUM45]:RC,[MD]:GEO};
+  let x=P(mathGens(g,alt[area]||area))();
+  if(!x.type&&/^\d+(\.\d+)?$/.test(x.a)&&Math.random()<.35)x={...x,type:'text'};
+  const q=finishQ(x,area,g);q.id=q.q+q.opts.slice().sort();return q;
+}
+const sentences=t=>t.match(/[^.?!]+[.?!]+[”"]?/g).map(s=>s.trim());
+let cache={};
+function bank(sub){
+  if(cache[sub])return cache[sub];
+  let out=[];
+  if(sub==='read'){
+    const lit=[...(typeof LITX!=='undefined'?LITX:[]),'The Lunch Garden','The Penny Jar','The New Route','The Glassblower','The Science Fair','The Spare Key','Second Chair','The Night Shift','The Quiet Vote','The Understudy'];
+    READ.forEach(([g,title,text,qs])=>qs.forEach(([sk,q,a,b,c,d,why])=>out.push({g,area:sk==='Vocabulary'?'Vocabulary':lit.includes(title)?'Literary text':'Informational text',q,a,w:[b,c,d],why,passage:{title,text}})));
+    RX.forEach(([g,area,title,type,q,a,w])=>{const text=READ.find(r=>r[1]===title)[2];out.push({g,area,type,q,a,w:type==='hot'?sentences(text):w,passage:{title,text}})});
+    VOC.forEach(([g,s,word,a,b,c,d])=>out.push({g,area:'Vocabulary',q:`“${s}” What does “${word}” mean?`,a,w:[b,c,d],why:`“${word}” means ${a}.`,hint:'Use the rest of the sentence as a clue.'}));
+  }else{
+    const map={Grammar:'Grammar and usage',Punctuation:'Mechanics','Capitals and spelling':'Mechanics','Writing and revising':'Writing'};
+    LANG.forEach(([g,sk,q,a,b,c,d,why])=>out.push({g,area:map[sk],q,a,w:[b,c,d],why,hint:'Read each choice quietly to yourself.'}));
+    LX.forEach(([g,area,type,q,a,w,why])=>out.push({g,area,type,q,a,w,why}));
+  }
+  out.forEach((x,i)=>x.id=sub+i);
+  return cache[sub]=out;
+}
+// Skill memory is kept per grade and updated by every answer
+const skills=()=>S.skill[S.grade]??={};
+const levels=()=>S.lv[S.grade]??={};
+const levelFor=sub=>levels()[sub]??S.grade;
+const weakAreas=sub=>AREAS[sub](S.grade).filter(a=>{const m=skills()[a];return m&&m.n>=2&&m.s<.7}).sort((a,b)=>skills()[a].s-skills()[b].s);
+function learn(area,ok){const m=skills()[area]??={s:.5,n:0};m.n++;m.s+=Math.max(.15,1/(m.n+1))*((ok?1:0)-m.s)}
+function nextArea(r,sub){
+  if(r.area)return r.area;
+  const w=a=>r.mode==='mine'?1+2*(1-(skills()[a]?.s??.5)):1;
+  return shuf(AREAS[sub](r.grade)).sort((a,b)=>r.items.filter(i=>i.area===a).length/w(a)-r.items.filter(i=>i.area===b).length/w(b))[0];
+}
+function nextQ(r){
+  const sub=r.sub==='ela'?(r.items.length<6?'read':'lang'):r.sub;
+  const area=nextArea(r,sub),level=r.levels[sub];
+  let q;
+  if(sub==='math'){let n=0;do{q=mathQ(level,area)}while(n++<40&&r.items.some(i=>i.id===q.id))}
+  else{
+    const used=new Set(r.items.map(i=>i.id)),seen=new Set(S.seen);
+    const pool=bank(sub).filter(x=>!used.has(x.id));
+    const last=r.items.at(-1);
+    let same=[];
+    if(!r.area&&last?.passage&&r.items.filter(i=>i.passage?.title===last.passage.title).length<4)same=pool.filter(x=>x.passage?.title===last.passage.title);
+    let c=same.length?same:pool.filter(x=>x.area===area);
+    if(!c.length)c=pool;
+    const cost=x=>Math.abs(x.g-level)*10+(seen.has(x.id)?5:0);
+    const best=Math.min(...c.map(cost));
+    c=c.filter(x=>cost(x)===best);
+    const x=c.find(v=>v.area===area)||P(c);
+    q=finishQ(x,x.area,x.g,x.passage);q.id=x.id;
+  }
+  q.sub=sub;return q;
+}
+function start(mode,sub,area,force){
+  let tag='';
+  if(mode!=='pre'&&!unlocked())return;
+  if(S.run&&!force){
+    pending=[mode,sub,area];
+    app.innerHTML=`<section class="card"><h2>You have a paused set</h2><p>${label(S.run.sub)}, question ${S.run.items.length} of ${S.run.len}. Starting a new one erases it.</p>
+    <button class="go" data-act="resume">Resume it</button><button class="plain" data-act="fresh">Start the new one</button><button class="link" data-act="home">Cancel</button></section>`;
+    scrollTo(0,0);return;
+  }
+  if(mode==='daily'){tag='daily';mode='mine'}
+  let len={pre:12,mine:tag?5:15,full:42,drill:8,redo:0,level:10,ai:0}[mode],items=[];
+  if(mode==='redo'){items=S.miss.filter(q=>q.sub===sub&&q.grade===S.grade).sort((a,b)=>(a.at||0)-(b.at||0)).slice(0,10);len=items.length;if(!len)return}
+  if(mode==='ai'){items=AIQ.slice();len=items.length;if(!len)return}
+  if((mode==='drill'||mode==='level')&&sub!=='math')len=Math.min(len,bank(sub).filter(x=>x.area===area).length);
+  const lv={math:levelFor('math'),read:levelFor('read'),lang:levelFor('lang')};
+  if(mode==='level'&&LV)lv[sub]=LV.diff;
+  S.run={tag,sub,mode,area,len,grade:S.grade,levels:lv,streak:{},queue:items,items:[],ans:[]};
+  if(mode==='level')S.run.idx=LV.idx;
+  step();scrollTo(0,0);
+}
+let pending=null;
+const PREDONE=sub=>!!S.done[S.grade+sub];
+const unlocked=()=>PREDONE('math')&&PREDONE('ela');
+function step(){
+  const r=S.run;r.items.push(r.mode==='redo'||r.mode==='ai'?r.queue[r.items.length]:nextQ(r));
+  mem=null;window.speechSynthesis?.cancel();r.t=Date.now();r.val=null;r.shown=false;r.hinted=false;r.x={out:[],hl:[],note:r.x?.note||'',calc:'0'};save();quiz();
+}
+const current=()=>S.run.items.at(-1);
+function ready(q,v){
+  if(q.type==='multi')return v?.length===2;
+  if(q.type==='order')return v?.length===q.a.length;
+  return v!=null&&String(v).trim()!=='';
+}
+function isRight(q,v){
+  if(q.type==='multi')return v.length===q.a.length&&q.a.every(a=>v.includes(a));
+  if(q.type==='order')return v.join('|')===q.a.join('|');
+  if(q.type==='text'){const n=Number(String(v).replace(/[,$\s]/g,''));return n===Number(q.a)}
+  return v===q.a;
+}
+function control(q,r){
+  const v=r.val,off=r.shown?'disabled':'';
+  const cls=(o,on,good)=>(r.shown?(good?'right':on?'wrong':''):on?'sel':'')+(r.x.out.includes(o)?' out':'');
+  const btn=(o,k,c,on,lead='')=>`<button class="opt ${c}" data-k="${k}" aria-pressed="${!!on}" ${off}>${lead}<span>${math(o)}</span></button>`;
+  if(q.type==='text')return `<input id="typed" inputmode="decimal" autocomplete="off" aria-label="Your answer" value="${esc(v||'')}" ${off}>`;
+  if(q.type==='drop')return `<select id="menu" aria-label="Choose the word for the blank" ${off}><option value="">Pick one</option>${q.opts.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  if(q.type==='order')return `<div class="opts">${q.opts.map((o,k)=>{const at=(v||[]).indexOf(o);return btn(o,k,cls(o,at>=0,q.a[at]===o),at>=0,`<b>${at<0?'':at+1}</b>`)}).join('')}</div>`;
+  if(q.type==='hot')return `<p class="hot">${q.opts.map((o,k)=>`<button class="${cls(o,v===o,o===q.a)}" data-k="${k}" aria-pressed="${v===o}" ${off}>${esc(o)}</button>`).join(' ')}</p>`;
+  const multi=q.type==='multi';
+  return `<div class="opts">${q.opts.map((o,k)=>{const on=multi?(v||[]).includes(o):v===o;return btn(o,k,cls(o,on,multi?q.a.includes(o):o===q.a),on,`<i class="${multi?'box':'dot'}"></i>`)}).join('')}</div>`;
+}
+// Test tools, matching the ones MAP Growth builds in
+let tool='',big=false;
+function toolbar(q){
+  const t=[['out','Cross out'],['note','Notepad'],['line','Line reader'],['zoom','Zoom']];
+  if(q.passage&&q.type!=='hot')t.splice(1,0,['hl','Highlighter']);
+  if(q.sub==='math'&&S.run.grade>=6)t.push(['calc','Calculator']);
+  if((q.sub==='math'||S.sayAll)&&'speechSynthesis' in window)t.push(['say','Read aloud']);
+  return `<div class="tools" role="toolbar" aria-label="Test tools">${t.map(([k,n])=>`<button data-tool="${k}" aria-pressed="${k==='zoom'?big:tool===k}">${n}</button>`).join('')}</div>`;
+}
+function panel(r){
+  if(tool==='note')return `<textarea id="note" rows="4" aria-label="Notepad" placeholder="Work it out here">${esc(r.x.note)}</textarea>`;
+  if(tool==='calc')return `<div class="calc"><output>${esc(r.x.calc)}</output>${['C','÷','×','−','7','8','9','+','4','5','6','.','1','2','3','=','0'].map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>`;
+  if(tool==='out')return '<p class="fine">Tap an answer to cross it out. Tap the tool again to go back to answering.</p>';
+  if(tool==='hl')return '<p class="fine">Tap sentences in the passage to highlight them.</p>';
+  if(tool==='line')return '<p class="fine">Move your finger or mouse over the text.</p>';
+  return '';
+}
+let mem=null;
+function calcKey(k){
+  const x=S.run.x,ops={'+':(a,b)=>a+b,'−':(a,b)=>a-b,'×':(a,b)=>a*b,'÷':(a,b)=>b?a/b:NaN};
+  const fix=n=>Number.isFinite(n)?String(+n.toFixed(8)):'Error';
+  if(k==='C'){x.calc='0';mem=null}
+  else if(/[\d.]/.test(k)){if(mem?.fresh){x.calc='0';mem.fresh=false}if(k==='.'&&x.calc.includes('.'))return;x.calc=x.calc==='0'&&k!=='.'?k:x.calc+k}
+  else{if(mem&&!mem.fresh)x.calc=fix(ops[mem.op](mem.a,+x.calc));mem=k==='='?null:{a:+x.calc,op:k,fresh:true}}
+}
+function quiz(){
+  const r=S.run,q=current(),i=r.items.length,drill=isDrill(r);
+  const hasText=q.passage&&q.type!=='hot';
+  app.innerHTML=`
+  <div class="bar"><button class="link" data-act="home">Save and exit</button><span>Question ${i} of ${r.len}</span></div>
+  <progress max="${r.len}" value="${i-1}" aria-label="Progress"></progress>
+  ${toolbar(q)}${panel(r)}
+  <div class="${hasText?'split':''} ${big?'zoom':''}" id="work">
+  ${hasText?`<article class="card passage"><h3>${esc(q.passage.title)}</h3><p>${sentences(q.passage.text).map((s,k)=>`<span data-hl="${k}" class="${r.x.hl.includes(k)?'hl':''}">${esc(s)}</span>`).join(' ')}</p></article>`:''}
+  <section class="card"><p class="tag">${esc(q.area)} · ${TYPE[q.type]}</p>${q.ai?'<p class="fine">AI-made question. If it looks wrong, use Report a problem below.</p>':''}
+  <h2>${math(q.q)}</h2>${q.type==='hot'&&q.passage?`<h3>${esc(q.passage.title)}</h3>`:''}
+  ${control(q,r)}
+  ${drill&&r.hinted&&!r.shown&&q.hint?`<p class="note">Hint: ${math(q.hint)}</p>`:''}
+  ${r.shown?`<p class="note" role="status"><strong>${isRight(q,r.val)?'Correct.':'Not yet. Answer: '+math(list(q.a))+'.'}</strong> ${math(q.why)}</p>${r.shown&&!isRight(q,r.val)?exAuto():''}${r.shown?reportBtn('cur'):''}`:''}${!r.shown&&drill&&SRV?hintBox():''}
+  <div class="row">${drill?`<button class="link" data-act="star">${S.saved.some(x=>x.id===q.id)?'Saved ✓':'Save for later'}</button>`:''}${drill&&!r.shown&&q.hint?'<button class="plain" data-act="hint">Hint</button>':''}
+  <button class="go" id="next" data-act="next" ${ready(q,r.val)?'':'disabled'}>${drill&&!r.shown?'Check':i===r.len?'Finish':'Next'}</button></div>
+  </section></div>${tool==='line'?'<div id="ruler"></div>':''}`;
+  autoEx();
+}
+function answer(){
+  const r=S.run,q=current(),drill=isDrill(r);
+  if(!ready(q,r.val))return;
+  if(!r.shown){
+    const ok=isRight(q,r.val);
+    r.ans.push({ok,sub:q.sub,level:q.level,pick:list(r.val),sec:(Date.now()-r.t)/1000});
+    learn(q.area,ok);S.xp+=ok?10:2;
+    S.miss=S.miss.filter(m=>m.id!==q.id);if(!ok)S.miss=[{...q,grade:r.grade,at:Date.now()},...S.miss].slice(0,60);
+    if(q.sub!=='math')S.seen=[...S.seen.filter(x=>x!==q.id),q.id].slice(-150);
+    const d=new Date().toLocaleDateString('en-CA');S.days[d]=(S.days[d]||0)+1;
+    if(r.mode!=='redo'&&r.mode!=='level'&&r.mode!=='ai'){
+      const sub=q.sub,run=r.streak[sub]||0;
+      r.streak[sub]=ok?Math.max(1,run+1):Math.min(-1,run-1);
+      const need=r.mode==='pre'?1:2;
+      if(Math.abs(r.streak[sub])>=need){r.levels[sub]=clamp(r.levels[sub]+Math.sign(r.streak[sub]),clamp(r.grade-2,4,8),clamp(r.grade+2,4,8));r.streak[sub]=0;(S.lv[r.grade]??={})[sub]=r.levels[sub]}
+    }
+    if(drill){r.shown=true;tool='';save();quiz();return}
+  }
+  if(r.items.length>=r.len)return done();
+  tool='';step();scrollTo(0,0);
+}
+// MAP reports RIT, a Rasch scale where 10 points = 1 logit. Each question is assumed to be as hard as
+// the middle score for its grade level. That is our assumption; NWEA calibrates real questions on students.
+function estimate(ans,sub,grade){
+  const t=season(),mu=NORM[sub][grade][t],p=(x,a)=>1/(1+Math.exp(-(x-NORM[sub][a.level][t])/10));
+  let x=mu,h=0;
+  for(let i=0;i<25;i++){
+    let g=-(x-mu)/225;h=-1/225;
+    for(const a of ans){const q=p(x,a);g+=((a.ok?1:0)-q)/10;h-=q*(1-q)/100}
+    x-=clamp(g/h,-10,10);
+  }
+  return {est:Math.round(x),se:Math.round(Math.sqrt(-1/h))};
+}
+function done(){
+  const r=S.run,by={};
+  r.items.forEach((q,i)=>{const b=by[q.area]??={ok:0,n:0};b.n++;if(r.ans[i].ok)b.ok++});
+  const res={date:new Date().toLocaleDateString('en-CA'),sub:r.sub,mode:r.mode,tag:r.tag||'',grade:r.grade,n:r.ans.length,ok:r.ans.filter(a=>a.ok).length,by,
+    rush:r.ans.filter(a=>!a.ok&&a.sec<8).length,
+    miss:r.items.map((q,i)=>({area:q.area,q:q.q,a:list(q.a),pick:r.ans[i].pick,why:q.why,ok:r.ans[i].ok})).filter(x=>!x.ok).slice(0,12)};
+  if(r.mode==='pre')S.done[r.grade+r.sub]=true;
+  if(r.tag==='daily'&&!(S.dailyDone||{})[res.date]){S.xp+=25;(S.dailyDone??={})[res.date]=1;res.daily=true}
+  if(['pre','mine','full'].includes(r.mode)&&!r.tag){
+    res.rit={};
+    for(const sub of ['math','read','lang']){
+      const a=r.ans.filter(a=>a.sub===sub&&a.level);if(!a.length)continue;
+      const e=res.rit[sub]=estimate(a,sub,r.grade);
+      S.log=[...S.log,{time:Date.now(),sub,mode:r.mode,grade:r.grade,ok:a.filter(v=>v.ok).length,n:a.length,...e}].slice(-200);
+    }
+  }
+  if(r.mode==='level'){
+    const key=lvlKey(r.grade,r.sub,r.idx),old=S.path?.[key],need=Math.ceil(res.n*NEED),pass=res.ok>=need;
+    const gain=pass&&!old?.pass;if(gain)S.xp+=50;
+    (S.path??={})[key]={best:Math.max(old?.best||0,res.ok),n:res.n,pass:!!(old?.pass||pass)};
+    res.lvl={sub:r.sub,idx:r.idx,pass,need:need+' of '+res.n,gain};
+  }
+  S.hist=[...S.hist,res].slice(-40);S.run=null;save();results(res);scrollTo(0,0);
+}
+const bars=by=>Object.entries(by).map(([k,v])=>`<div class="skill"><span>${esc(k)}</span><i><em style="width:${pct(v.ok,v.n)}%"></em></i><b>${v.ok}/${v.n}</b></div>`).join('');
+const NAME={level:'Level',pre:'Pre-test',mine:'Practice',full:'Full test',drill:'Skill drill',redo:'Missed questions',ai:'AI practice'};
+const isDrill=r=>['drill','redo','ai'].includes(r.mode);
+let AIQ=[];
+const label=k=>k==='ela'?'ELA':SUB[k];
+function results(res){
+  MISSES=res.miss;setTimeout(()=>resAI(res),0);
+  const sorted=Object.entries(res.by).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n),weak=sorted[0];
+  const perfect=res.ok===res.n;
+  app.innerHTML=`
+  <div class="bar"><button class="link" data-act="home">Back</button></div>
+  <section class="card">${res.lvl?levelBanner(res):''}<p class="tag">${res.tag==='daily'?'Daily challenge':NAME[res.mode]} · ${label(res.sub)}</p>${res.daily?'<p><strong>+25 XP for the daily challenge.</strong></p>':''}
+  ${res.rit?Object.entries(res.rit).map(([k,e])=>`<p class="big">${e.est}<small> estimated ${SUB[k]} RIT, likely ${e.est-e.se} to ${e.est+e.se}</small></p><p>${compare(k,e.est,res.grade)}</p>`).join(''):''}
+  <p><strong>${res.ok} of ${res.n}</strong> correct.</p>
+  <p>${perfect?'Every answer was right.':`Work on <strong>${esc(weak[0].toLowerCase())}</strong> next.`} ${res.mode==='redo'?'':'Your practice has been updated from these answers.'}${res.rush>=2?' Slow down too: some misses took under 8 seconds.':''}</p>
+  ${bars(res.by)}
+  <button class="go" data-act="home">Continue</button>
+  ${SRV?'<div class="note"><h3>AI feedback</h3><p id="resai" class="aiout2" style="white-space:pre-wrap">Thinking…</p></div>':''}
+  ${res.rit?'<p class="fine">This estimate is not an official MAP score. Our questions have not been tested on students the way NWEA’s have, so your real score could be quite different.</p>':''}</section>
+  ${res.miss.length?`<section class="card"><h3>Review what you missed</h3>${res.miss.map((m,i)=>`<details><summary>${math(m.q)}</summary><p>You answered: ${math(m.pick)}<br>Correct: <strong>${math(m.a)}</strong><br>${math(m.why)}</p>${exBtn(i)}${reportBtn(i)}</details>`).join('')}</section>`:''}`;
+}
+// 2025 NWEA norms, 50th percentile: [fall, winter, spring]
+const NORM={math:{4:[197,204,210],5:[206,212,216],6:[210,216,220],7:[217,221,224],8:[222,226,229]},read:{4:[196,199,202],5:[204,206,208],6:[209,211,212],7:[212,214,215],8:[216,217,218]},lang:{4:[195,198,201],5:[202,205,207],6:[206,209,210],7:[210,212,213],8:[214,215,217]}};
+const season=()=>{const m=new Date().getMonth();return m>=7&&m<=10?0:m>=2&&m<=6?2:1};
+function compare(sub,v,grade){
+  const t=NORM[sub][grade][season()],d=v-t;
+  return `${d===0?'Right at':Math.abs(d)+' points '+(d>0?'above':'below')} the middle ${SUB[sub]} score of ${t} for grade ${grade} in ${['fall','winter','spring'][season()]}.`;
+}
+function chart(sub){
+  const h=S.log.filter(x=>x.sub===sub&&x.grade===S.grade).slice(-12);if(!h.length)return '';
+  const mid=NORM[sub][S.grade][season()],real=S.rit[S.grade]?.[sub];
+  const v=[...h.map(x=>x.est),mid,...(real?[real]:[])],lo=Math.min(...v)-5,hi=Math.max(...v)+5;
+  const X=i=>h.length===1?190:45+i*295/(h.length-1),Y=n=>130-(n-lo)/(hi-lo)*110;
+  const line=(n,cls)=>`<line class="${cls}" x1="34" x2="350" y1="${Y(n)}" y2="${Y(n)}"/><text x="4" y="${Y(n)+4}">${n}</text>`;
+  return `<h3>${SUB[sub]}</h3><svg viewBox="0 0 360 150" role="img" aria-label="${SUB[sub]} estimated RIT over time, latest ${h.at(-1).est}">${line(mid,'mid')}${real?line(real,'real'):''}
+  <polyline points="${h.map((x,i)=>X(i)+','+Y(x.est)).join(' ')}"/>${h.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.est)}" r="4"><title>${x.est}</title></circle>`).join('')}
+  <text x="${X(h.length-1)}" y="${Y(h.at(-1).est)-9}" text-anchor="middle" class="last">${h.at(-1).est}</text></svg>`;
+}
+function ritNote(sub){
+  const v=S.rit[S.grade]?.[sub];
+  return v?`<p>Your real score. ${compare(sub,v,S.grade)}</p>`:'';
+}
+function homeTab(){
+  const today=S.days[new Date().toLocaleDateString('en-CA')]||0;
+  const card=(sub,name,desc)=>`<section class="card"><h2>${name} pre-test</h2><p>${desc}</p><button class="${PREDONE(sub)?'plain':'go'}" data-mode="pre" data-s="${sub}">${PREDONE(sub)?'Retake':'Start'} · 12 questions</button></section>`;
+  return `${unlocked()?'':'<p>Finish both pre-tests to unlock practice.</p>'}${dailyCard()}${countdownCard()}${goalTrack()}${card('math','Math','All four math skill areas.')}${card('ela','ELA','6 reading and 6 language usage.')}
+  <section class="card"><h3>Today’s goal</h3><progress max="${S.daily}" value="${Math.min(today,S.daily)}" aria-label="Daily goal"></progress><p class="fine">${today} of ${S.daily} questions${today>=S.daily?'. Goal reached.':''}</p></section>`;
+}
+function practiceTab(){
+  if(!unlocked())return `<section class="card"><h2>Practice is locked</h2><p>Finish both pre-tests first so practice can be built for you.</p>
+  ${[['math','Math'],['ela','ELA']].map(([k,n])=>`<button class="${PREDONE(k)?'plain':'go'}" data-mode="pre" data-s="${k}" ${PREDONE(k)?'disabled':''}>${PREDONE(k)?'✓ '+n+' pre-test done':'Start '+n+' pre-test'}</button>`).join('')}</section>`;
+  const sub=S.sub,w=weakAreas(sub),missed=S.miss.filter(q=>q.sub===sub&&q.grade===S.grade).length;
+  return `<nav aria-label="Subject">${Object.entries(SUB).map(([k,v])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${v}</button>`).join('')}</nav>
+  ${dueCard(sub)}${pathCard(sub)}${aiPracticeCard(sub)}<section class="card"><h2>Practice for what you need</h2><p>${w.length?`Extra ${esc(w.slice(0,2).join(' and ').toLowerCase())}, at grade ${levelFor(sub)} difficulty.`:`A mix of every skill at grade ${levelFor(sub)} difficulty. It adjusts as you answer.`}</p>
+  <button class="go" data-mode="mine" data-s="${sub}">Start 15 questions</button>
+  <button class="plain" data-mode="full" data-s="${sub}">Full test · 42 questions</button>
+  ${missed?`<button class="plain" data-mode="redo" data-s="${sub}">Retry missed questions (${Math.min(missed,10)})</button>`:''}</section>
+  <section class="card"><h3>Skills</h3>${AREAS[sub](S.grade).map(a=>{const m=skills()[a];return `<button class="area" data-area="${esc(a)}"><span>${a}</span><small>${m?(m.s>=.8&&m.n>=5?'Strong':m.s<.6?'Needs work':'Getting there'):'Not tried'} ›</small></button>`}).join('')}</section>`;
+}
+function progressTab(){
+  const set=S.days;let d=new Date(),streak=0;
+  if(!set[d.toLocaleDateString('en-CA')])d.setDate(d.getDate()-1);
+  while(set[d.toLocaleDateString('en-CA')]){streak++;d.setDate(d.getDate()-1)}
+  const total=Object.values(set).reduce((a,b)=>a+b,0);
+  const badges=allBadges(streak,total);
+  const charts=['math','read','lang'].map(chart).join('');
+  return `<section class="card"><p><strong>${streak}</strong> day streak · <strong>${total}</strong> questions answered</p>
+  <div class="badges">${badges.map(([n,on])=>`<span class="${on?'on':''}">${on?'✓ ':''}${n}</span>`).join('')}</div></section>
+  <section class="card"><h2>Growth charts</h2>${charts||'<p>Finish a pre-test to start your charts.</p>'}<p class="fine">Estimated RIT for grade ${S.grade}. Dashed line: middle score for your grade. Dotted line: your real score, if you entered it. Small ups and downs are normal.</p></section>
+  ${aiCard()}
+  <section class="card"><h2>Score log</h2>${S.log.length?`<div class="scroll"><table><tr><th>Date</th><th>Subject</th><th>Est. RIT</th><th>Correct</th><th>Type</th><th>Grade</th></tr>${S.log.slice().reverse().map(l=>`<tr><td>${new Date(l.time).toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</td><td>${l.sub==='lang'?'Language':SUB[l.sub]}</td><td><strong>${l.est}</strong> ±${l.se}</td><td>${l.ok}/${l.n}</td><td>${NAME[l.mode]}</td><td>${l.grade}</td></tr>`).join('')}</table></div>`:'<p>Your scores will be listed here.</p>'}</section>
+  <section class="card"><h2>Your real MAP score</h2><p>Type the RIT score from your school report. It sets your starting difficulty.</p>
+  <div class="row left">${['math','read','lang'].map(k=>`<label>${SUB[k]} <input class="rit" data-rit="${k}" inputmode="numeric" maxlength="3" value="${S.rit[S.grade]?.[k]||''}"></label>`).join('')}<button class="plain" data-act="rit">Save</button></div>
+  ${ritNote('math')}${ritNote('read')}${ritNote('lang')}<p class="fine">Compared with the 50th percentile in NWEA’s 2025 norms.</p></section>
+  ${S.hist.length?`<section class="card"><h3>Past sets</h3>${S.hist.slice(-8).reverse().map(h=>`<button class="area" data-see="${S.hist.indexOf(h)}"><span>${NAME[h.mode]}, ${label(h.sub)}</span><small>${h.ok}/${h.n} · ${h.date} ›</small></button>`).join('')}</section>`:''}
+  <section class="card"><h3>Test day tips</h3><details><summary>How should I pace myself?</summary><p>MAP is not timed. Read the whole question before picking.</p></details><details><summary>What if I don’t know it?</summary><p>Cross out the answers you know are wrong, pick the best one left, and move on. The test is built so you will miss some.</p></details><details><summary>Why is it getting harder?</summary><p>That usually means you are answering correctly. The test adjusts to find your level.</p></details><details><summary>The night before</summary><p>Sleep well and eat breakfast. A short practice set is plenty.</p></details></section>`;
+}
+function home(){
+  window.speechSynthesis?.cancel();
+  applyLook();
+  if(!S.welcomed){welcome();return}
+  const run=S.run;
+  app.innerHTML=`
+  <header><div><h1>Level Up</h1><small>Hi ${esc(S.name)} · Level ${level()} · ${S.xp} XP</small></div><label>Grade <select id="grade">${[4,5,6,7,8].map(g=>`<option ${g===S.grade?'selected':''}>${g}</option>`).join('')}</select></label></header>
+  <nav class="pages" aria-label="Pages" style="grid-template-columns:repeat(${SRV?6:5},1fr)">${[['home','Tests'],['practice','Practice'],['learn','Learn'],...(SRV?[['tutor','Tutor']]:[]),['progress','Progress'],['me','Me']].map(([k,v])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${v}</button>`).join('')}</nav>
+  ${run?`<section class="card"><p>${label(run.sub)} is paused at question ${run.items.length} of ${run.len}.</p><button class="go" data-act="resume">Resume</button></section>`:''}
+  ${S.tab==='practice'?practiceTab():S.tab==='progress'?progressTab():S.tab==='learn'?learnTab()+lessonCard()+writeCard():S.tab==='tutor'&&SRV?tutorTab():S.tab==='me'?meTab():homeTab()}
+  <p class="fine">Unofficial practice, not made by NWEA (the maker of MAP Growth). Progress stays in this browser.</p>`;
+}
+app.addEventListener('click',e=>{
+  const hl=e.target.closest('[data-hl]');
+  if(hl&&tool==='hl'){const k=+hl.dataset.hl,h=S.run.x.hl;h.includes(k)?h.splice(h.indexOf(k),1):h.push(k);save();hl.classList.toggle('hl');return}
+  const b=e.target.closest('button');if(!b||b.closest('form'))return;const d=b.dataset;
+  if(plusClick(d))return;
+  if(v3Click(d,b))return;
+  if(d.tab||d.sub){card=null;stopGame();note='';confirmReset=false}
+  if(d.area||d.mode){card=null;stopGame()}
+  if(d.k!==undefined){
+    const r=S.run,q=current(),o=q.opts[+d.k];
+    if(tool==='out'){const x=r.x.out;x.includes(o)?x.splice(x.indexOf(o),1):x.push(o)}
+    else if(q.type==='multi'||q.type==='order'){let v=r.val||[];v=v.includes(o)?v.filter(x=>x!==o):q.type==='multi'&&v.length===2?[v[1],o]:[...v,o];r.val=v}
+    else r.val=o;
+    save();quiz();app.querySelector(`[data-k="${d.k}"]`)?.focus({preventScroll:true});
+  }
+  else if(d.tool){
+    if(d.tool==='zoom')big=!big;
+    else if(d.tool==='say'){speechSynthesis.cancel();const q=current();sayIt([...(S.sayAll&&q.passage?[q.passage.text]:[]),q.q,...(q.type==='text'?[]:q.opts)].join('. ').replace(/×/g,' times ').replace(/−/g,' minus ').replace(/\^/g,' to the power '))}
+    else tool=tool===d.tool?'':d.tool;
+    quiz();
+  }
+  else if(d.key){calcKey(d.key);save();quiz();app.querySelector(`[data-key="${d.key}"]`)?.focus({preventScroll:true})}
+  else if(d.tab){S.tab=d.tab;save();home()}
+  else if(d.sub){S.sub=d.sub;save();home()}
+  else if(d.mode){tool='';start(d.mode,d.s)}
+  else if(d.area){tool='';start('drill',S.sub,d.area)}
+  else if(d.see){results(S.hist[+d.see]);scrollTo(0,0)}
+  else if(d.act==='rit'){
+    document.querySelectorAll('[data-rit]').forEach(i=>{const k=i.dataset.rit,v=+i.value;if(v>=100&&v<=350){(S.rit[S.grade]??={})[k]=v;const t=season();const g=[4,5,6,7,8].reduce((a,b)=>Math.abs(NORM[k][b][t]-v)<Math.abs(NORM[k][a][t]-v)?b:a);(S.lv[S.grade]??={})[k]=clamp(g,clamp(S.grade-2,4,8),clamp(S.grade+2,4,8))}else if(!i.value&&S.rit[S.grade])delete S.rit[S.grade][k]});
+    const bad=[...document.querySelectorAll('[data-rit]')].some(i=>i.value&&!(+i.value>=100&&+i.value<=350));
+    save();home();
+    document.querySelector('[data-act=rit]').insertAdjacentHTML('afterend',`<p role="status">${bad?'Scores should be a number from 100 to 350.':'Saved.'}</p>`);
+  }
+  else if(d.act==='ai')aiRun();
+  else if(d.act==='aiex')aiExplain(d.exi,b);
+  else if(d.act==='aicoach')aiCoach();
+  else if(d.act==='aiask')aiAsk();
+  else if(d.act==='aihint')aiHint(b);
+  else if(d.act==='aimake')aiMake(d.kind);
+  else if(d.act==='ailesson')aiLesson(d.skill);
+  else if(d.act==='chatsend')chatSend();
+  else if(d.act==='chatclear'){CHAT=[];home()}
+  else if(d.act==='fresh')start(...pending,true);
+  else if(d.act==='next')answer();
+  else if(d.act==='hint'){S.run.hinted=true;quiz()}
+  else if(d.act==='resume'){S.grade=S.run.grade;S.run.t=Date.now();quiz();scrollTo(0,0)}
+  else if(d.act==='home'){tool='';home();scrollTo(0,0)}
+});
+app.addEventListener('submit',e=>{
+  e.preventDefault();if(!game||game.over)return;
+  const v=document.querySelector('#gin').value.trim().replace('-','−').replace('−','-');if(!v)return;
+  if(Number(v)===game.ans)game.score++;
+  nextSprint();home();document.querySelector('#gin').focus();
+});
+app.addEventListener('input',e=>{
+  const t=e.target;
+  if(v3Input(t))return;
+  if(t.id==='theme'){S.theme=t.value;save();applyLook();return}
+  if(t.id==='large'){S.large=t.checked;save();applyLook();return}
+  if(t.id==='daily'){S.daily=+t.value;save();return}
+  if(t.id==='testdate'){S.testDate=t.value;save();return}
+  if(t.id==='rename'){if(t.value.trim()){S.name=t.value.trim();save()}return}
+  if(e.target.id==='adult'){aiOK=e.target.checked;home();return}
+  if(e.target.id==='grade'){S.grade=+e.target.value;save();home();return}
+  if(!S.run)return;
+  if(e.target.id==='note'){S.run.x.note=e.target.value;save();return}
+  if(!['typed','menu'].includes(e.target.id))return;
+  S.run.val=e.target.value;save();document.querySelector('#next').disabled=!ready(current(),S.run.val);
+});
+app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='chatin')chatSend();if(e.target.id==='typed')answer();if(e.target.id==='name')plusClick({act:'begin'})});
+for(const ev of ['pointermove','pointerdown'])addEventListener(ev,e=>{const r=document.querySelector('#ruler');if(r)r.style.top=e.clientY-28+'px'},{passive:true});
+home();
+</script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!window.claude)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>
